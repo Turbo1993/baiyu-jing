@@ -1,3 +1,5 @@
+**[▶ 在线试玩《白玉京 · 月下瑶光》](https://turbo1993.github.io/baiyu-jing/)**　无需登录，点开即玩
+
 # 白玉京 · 月下瑶光　V4
 
 > 天上白玉京，五城十二楼。　—— 李白《经乱离后天恩流夜郎忆旧游书怀赠江夏韦太守良宰》
@@ -10,7 +12,9 @@
 
 ## 先玩起来
 
-下载根目录的 [白玉京.html](白玉京.html)，用新版 Edge 或 Chrome 打开即可。如果看到 GitHub 文件页，点击右上方 **Download raw file** 下载后再双击。下载了整个 ZIP 的话，先解压，再打开根目录里的同名文件。
+**在线游玩**　打开 [白玉京](https://turbo1993.github.io/baiyu-jing/)，选「踏入仙途」开始修炼，或选「云游观景」直接御剑。
+
+**离线游玩**　下载根目录的 [白玉京.html](白玉京.html)，用新版 Edge 或 Chrome 打开。如果看到 GitHub 文件页，点击右上方 **Download raw file** 下载后再双击。下载了整个 ZIP 的话，先解压，再打开根目录里的同名文件。
 
 游戏已内嵌脚本、模型数据、贴图、字体和声音。游玩不需要联网、安装 Node.js 或启动服务器。浏览器需要支持 WebGL 和 `DecompressionStream('gzip')`。
 
@@ -63,13 +67,13 @@ node serve.cjs
 
 ### 构建与检查
 
-在仓库根目录运行。**请修改 `dist/` 中的源文件。** 直接编辑根目录的单文件，下一次打包时会被覆盖。
+在仓库根目录运行。**请修改 `dist/` 中的源文件。** 根目录的 `index.html` 供 GitHub Pages 使用，`白玉京.html` 供离线下载。两者由同一次打包生成，直接编辑会在下次打包时被覆盖。
 
 | 命令 | 作用 |
 | --- | --- |
 | `node checks/verify.cjs --read-only` | 不重写文件，运行 16 组检查，适合刚克隆完仓库时使用 |
-| `node make-standalone.cjs` | 按入口声明的顺序打包脚本，内联样式和资源，生成根目录的 `白玉京.html` |
-| `node checks/standalone.cjs` | 快速检查离线启动、脚本顺序、资源与源文件是否一致 |
+| `node make-standalone.cjs` | 按入口声明的顺序打包脚本，内联样式和资源，同时生成线上入口与离线版 |
+| `node checks/standalone.cjs` | 快速检查两份入口是否一致，以及启动流程、脚本顺序和内嵌资源 |
 | `node checks/verify.cjs` | 重新打包并跑完整回归，覆盖存档迁移、洞府、战斗、天劫、人物、场景与飞行等 |
 
 如果校验提示 `standalone is stale`，先检查本地修改和换行符，再用同一 Node.js 版本重新打包并检查。完整回归通过后，建议分别打开开发地址和离线 HTML，体验一次起剑、落地和打开存档面板。

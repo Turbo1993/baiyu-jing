@@ -1,7 +1,9 @@
 // Compare the actual stored bytecode inputs, media and DOM to the authoring files.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm'),zlib=require('node:zlib');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f));
-const page=read('白玉京.html').toString('utf8');
+const offline=read('白玉京.html');
+assert(read('index.html').equals(offline),'The Pages entry differs from the download. Run node make-standalone.cjs.');
+const page=offline.toString('utf8');
 assert(Buffer.byteLength(page)<8_000_000);
 assert(!/<script[^>]+src=|rel="stylesheet"|art\/[\w./-]+\.(png|ttf|wav|jpg|webp|mp3)/.test(page.replace(/<script type="application\/json" id="baiyu-media">[\s\S]+?<\/script>/,'')));
 assert(!page.includes('qa-problems')&&!page.includes('127.0.0.1:')&&!page.includes('localhost:'));
@@ -49,5 +51,5 @@ const fired=[],test={document:{getElementById:id=>({textContent:id==='baiyu-gzip
     assert(fired[i].endsWith('sourceURL='+scripts[i][0]));
     new vm.Script(fired[i],{filename:scripts[i][0]});
   }
-  console.log('Verified offline bootstrap, exact script order, controls, embedded resources, byte parity and licenses.',modules.length,'scripts,',Buffer.byteLength(page),'bytes');
+  console.log('Verified Pages entry, offline bootstrap, exact script order, controls, embedded resources, byte parity and licenses.',modules.length,'scripts,',Buffer.byteLength(page),'bytes');
 })().catch(e=>{console.error(e.message);process.exitCode=1});

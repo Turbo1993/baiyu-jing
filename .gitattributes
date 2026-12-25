@@ -15,6 +15,7 @@ dist/yubi.js -text !eol
 sculpture/openwork.js -text !eol
 
 # Prefer the source files over the generated bundle and baked data in reviews.
+/index.html -text !eol -diff linguist-generated=true
 白玉京.html -text !eol -diff linguist-generated=true
 dist/ambient-data.js linguist-generated=true
 dist/head-data.js linguist-generated=true

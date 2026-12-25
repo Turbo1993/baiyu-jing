@@ -1,7 +1,7 @@
 // All game code and media travel inside one HTML document. The loader uses
 // browser-native gzip decompression; it never fetches a URL, even on file://.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
-const source=path.join(__dirname,'dist'),target=path.join(__dirname,'白玉京.html');
+const source=path.join(__dirname,'dist');
 const file=p=>fs.readFileSync(path.join(source,p)),read=p=>file(p).toString('utf8');
 const mime={webp:'image/webp',mp3:'audio/mpeg',svg:'image/svg+xml',ttf:'font/ttf',wav:'audio/wav'};
 const resource=p=>'data:'+mime[p.split('.').at(-1)]+';base64,'+file(p).toString('base64');
@@ -52,6 +52,9 @@ async function bootstrap(){
 module.exports={bundle};
 if(require.main===module){
   const html=bundle();
-  fs.writeFileSync(target,html);
-  console.log('白玉京 · 月下瑶光 V4',Buffer.byteLength(html),'bytes');
+  // Pages serves index.html at the project root. Keep the named download identical.
+  for(const name of ['index.html','白玉京.html']){
+    fs.writeFileSync(path.join(__dirname,name),html);
+    console.log(name,Buffer.byteLength(html),'bytes');
+  }
 }
