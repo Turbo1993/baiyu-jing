@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2138">
+  <meta name="description" content="天上白玉京，五城十二楼。循莲灯穿过南天门，在云海上的白玉仙宫自在漫游。">
+  <title>白玉京 · 月下瑶光</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="immersive.css">
+  <link rel="stylesheet" href="encounters.css">
+  <link rel="stylesheet" href="flight.css">
+  <link rel="stylesheet" href="quality.css">
+  <link rel="stylesheet" href="walk.css">
+  <link rel="stylesheet" href="path.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="estate.css">
+  <link rel="stylesheet" href="duel.css">
+  <link rel="stylesheet" href="heaven.css">
+  <link rel="stylesheet" href="moonrise.css">
+</head>
+<body class="awakening">
+  <div id="scene" aria-label="三维仙境，拖动环顾，滚轮靠近" tabindex="0"></div>
+  <div class="cover" aria-hidden="true"><div id="lights"></div></div>
+  <div id="fallback" hidden><h2>暂时无法入境</h2><p>请在支持 WebGL 的浏览器中打开，并开启硬件加速。</p><button onclick="location.reload()">重新入境</button></div>
+  <div id="interface" inert>
+    <header>
+      <button id="home" title="回到卷首" aria-label="云上仙境，回到卷首">
+        <svg viewBox="0 0 52 48"><path d="M10 28a17 17 0 1 1 32 0M26 1v8m-12 8q8-2 12-10 4 8 12 10l-4 1H18l-4-1Zm-6 8q12-2 18-8 6 6 18 8l-5 1H13l-5-1Zm11-6v4m14-4v4M15 27v6m6-6v5m5-5v4m5-4v4m6-4v5M2 34h11q5 0 5 3t-4 3H8m12-4h24q5 0 5-3t-4-3q-3 0-3 3M24 40h16m-19 4h10"/></svg>
+        云上仙境
+      </button>
+      <div class="tools">
+        <div class="time" role="group" aria-label="昼夜切换"><button id="day" aria-pressed="true" class="selected">晨曦</button><button id="night" aria-pressed="false">月夜</button></div>
+        <button id="quality" aria-label="画质与帧率" title="画质与帧率 G" aria-expanded="false" aria-controls="quality-menu"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 19l6-10 5 7 3-4 6 7H3Zm9-6 4-8 7 12M3 22h20"/><circle cx="7" cy="5.5" r="1.8"/></svg></button>
+        <section id="quality-menu" aria-label="画质与帧率" hidden>
+          <div><strong>画质</strong><span id="render-rate">入境后测帧</span></div>
+          <nav aria-label="选择画质"><button data-tier="auto">自动</button><button data-tier="0">流畅</button><button data-tier="1">均衡</button><button data-tier="2">精致</button></nav>
+          <p id="quality-note"></p>
+          <p id="render-pixels"></p>
+          <small id="render-device"></small>
+        </section>
+        <button id="sound" title="声音设置" aria-label="声音设置" aria-expanded="false" aria-controls="mixer"><svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 6v12"/></svg></button>
+        <div id="mixer" role="group" aria-label="声音设置" hidden>
+          <button id="action-audio" aria-pressed="true">交互音效</button>
+          <button id="ambient-audio" aria-pressed="false">环境音</button>
+        </div>
+        <button id="help" title="漫游指南" aria-label="打开漫游指南"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.75 2.75 0 1 1 4.45 2.1c-1.3.9-1.75 1.2-1.75 2.4M12 16.7v.2"/></svg></button>
+        <button id="hide-ui" title="纯净视野 H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 12Q12-2 21 12 12 26 3 12ZM4 3l16 18"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+        <button id="fullscreen" title="全屏入境" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section id="hero">
+        <h1 aria-label="白玉京"><span>白</span><span>玉</span><span>京</span><em aria-hidden="true">太虚</em></h1>
+        <p class="verse">天上白玉京，五城十二楼。</p>
+        <div id="loading-world" role="status"><span>正在展开白玉京</span><i></i></div>
+        <div class="choices">
+          <button id="walk" class="cut primary" title="踏入仙途，立命修行"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="lotus-icon"><path d="M16 3C10 11 9 16 16 24C23 16 22 11 16 3ZM12 11Q9 8 4 8Q4 22 16 24Q28 22 28 8Q23 8 20 11M5 16 1 15Q3 26 16 24Q29 26 31 15L27 16M6 27Q16 30 26 27"/></g></svg>踏入仙途</button>
+          <button id="sword" class="cut" title="御剑飞行 J"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="sword-icon"><path d="m8 19 14-14 8-3-3 8-14 14M11 21 28 4M5 14c0 6 12 13 13 13M9 21l-6 6 2 2 6-6M2 30l2-2M9 10V2M5 6h8M24 23v6m-3-3h6"/></g></svg>御剑飞行</button>
+          <button id="enter" class="cut"><svg viewBox="0 0 32 26"><path d="M2 7h12q6 0 6-3T17 1q-3 0-3 3M0 12h25q5 0 5 4t-4 4q-3 0-3-3M4 17h9q5 0 5 4t-4 4q-3 0-3-3"/></svg><span>云游观景</span></button>
+
+        </div>
+        <div class="mode-note"><span>问道 · 探索 · 渡劫</span><span>自由御剑 · 纯净漫游</span></div>
+        <nav id="encounters" aria-label="仙境奇遇">
+          <div id="dao-tools">
+            <button id="alchemy-open" title="五城采药与炼丹 R" aria-label="丹房，采药炼丹" aria-haspopup="dialog">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><g id="urn-icon"><path d="M14 6q4-6 8 0m-3 .5q8 .4 10 5H7q3-5 10-5ZM9 12c0 4-5 6-3 11 3 8 21 8 24 0 2-5-3-7-3-11M8 15q-8-4-5 3l2 2m23-5q8-4 5 3l-2 2M11 28l-2 4h3l2-3m11-1 2 4h-3l-2-3M7 17q11 2 22 0M18 26q-8-2-6-6l4 2 2-4 2 4 4-2q2 4-6 6Z"/></g></svg>丹房<kbd>R</kbd>
+            </button>
+            <button id="trial-open" title="御剑迎天劫 T" aria-label="天劫，御剑试炼与飞升" aria-haspopup="dialog">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><g id="bolt-icon"><path d="M8 19a5 5 0 0 1 1-10 9 9 0 0 1 17-1 6 6 0 1 1 1 12h-1M8 9q4-1 5 3M25 8q-4 1-3 4M17 13l-7 11h7l-2 10 10-15h-7l3-6M3 24l4-1m-1 7 3-3m21 1-3-3m-1 8-2-4"/></g></svg>天劫<kbd>T</kbd>
+            </button>
+
+          </div>
+          <button id="wander" title="自在漫游" aria-label="自在漫游"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m8 18 3.2-6.8L18 8l-3.2 6.8L8 18Zm3.2-6.8 3.6 3.6M13 1v4m0 16v4M1 13h4m16 0h4"/></svg>漫游</button>
+          <button id="set-foot" title="在此步行 L"><svg viewBox="0 0 32 32"><use href="#lotus-icon"/></svg>步行</button>
+          <button id="draw-sword" title="在此御剑 J"><svg viewBox="0 0 32 32"><use href="#sword-icon"/></svg>御剑</button>
+          <button data-encounter="bell" title="叩响云涧古钟" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23c2-4 1-11 3-14q4-4 8 0c2 3 1 10 3 14M9 23q7-2 14 0l2 3q-9-2-18 0ZM13 6a3 3 0 1 1 6 0M15 27q1 3 2 0M11 12q5-2 10 0m-11 8q6-2 12 0M5 12q-3 4-1 9M27 12q3 4 1 9"/><path d="m16 13 2 2-2 2-2-2Z"/></svg>叩钟
+          </button>
+          <button data-encounter="water" title="在瑶池点水引鲤" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 19Q7 8 23 8q4 4-4 9-8 5-13 2Zm1-1Q3 16 2 11q6 2 6 4m0 4q-2 4-6 3l3-5m12-8-5-2 1 4m6-2q-3 4 2 6m-6 3q-2 6-5 4l1-2.5M5 25q6 2 12 0c6-2 9 1 12 0M12 28q3 .8 8-.4M24 18c5 0 6 2 3 3"/><circle cx="26" cy="5" r="1.6"/><circle cx="21.5" cy="11" r=".6"/></svg>戏水
+          </button>
+          <button data-encounter="flowers" title="拂过花枝，惊起仙鹤" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><g id="bloom"><path d="M13 14C5 3 14 1 16 5c2-4 11-2 3 9M17 13c8-11 16-3 11 0 4 4 0 9-9 5m0-2c13 4 8 13 4 10-3 6-8 2-7-7m0 0c0 10-6 12-8 7-5 3-8-7 5-10m0 2C3 22 0 17 4 13 .5 9 8 3 15 13"/></g><circle cx="16" cy="16" r="2.3"/></svg>拂花
+          </button>
+          <button data-encounter="wind" title="御风穿过云海" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14h11c10 0 10-10 5-10-3 0-5 3-2 5M1 18h19c11 0 12-10 7-10-3 0-3 3-2 4M4 22h13c8 0 9 7 4 7q-3 0-3-3M5 10q3-3 7 0m-5 16h6"/></svg>破云
+          </button>
+        </nav>
+      </section>
+      <section id="immortal-hud" aria-label="仙途" hidden>
+        <aside id="quest-strip" aria-label="问道卷">
+          <div class="ask-tools">
+            <button id="open-journey" title="仙途面板 B / Tab" aria-haspopup="dialog">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 5h22v25H7zM5 3h25m-25 29h25M18 6v22M10 13q1-3 5-2m11 2q-1-3-5-2M10 18q1-3 5-2m11 2q-1-3-5-2M11 23h3m8 0h3"/></svg>
+              <span>仙途</span><kbd>B</kbd>
+            </button>
+            <button id="ask-fold" aria-label="收起问道卷" aria-expanded="true" aria-controls="ask-entry">问道卷<svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 12 6-6 6 6"/></svg></button>
+          </div>
+          <button id="ask-entry" title="循主线指引"><strong id="ask-title"></strong><span id="ask-hint"></span></button>
+          <button id="trace-path" hidden title="结束寻路"></button>
+          <button id="city-omen" hidden title="御剑前往天象"><span></span><small></small></button>
+          <span id="current-vein"></span>
+          <small id="elixir-clock" hidden></small>
+        </aside>
+        <button id="talk" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m14 1 3 8 10 5-10 4-3 9-3-9-10-4 10-5Z"/><circle cx="14" cy="14" r="3"/></svg><span></span><kbd>F</kbd></button>
+        <button id="cast-sword" hidden title="左键瞄准，按 Z 锁定近处目标"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sword-icon"/></svg><span>剑诀</span><kbd>Z</kbd></button>
+        <div id="wind-message" role="status"></div>
+      </section>
+      <button id="pick-herb" hidden><svg viewBox="0 0 32 32"><use href="#lotus-icon"/></svg><span></span><kbd>F</kbd></button>
+      <div id="herb-guide" hidden><span></span><button id="end-guide" aria-label="结束寻药">✕</button></div>
+      <button id="touch-mark" hidden><span></span><kbd>F</kbd></button>
+      <section id="sword-flight" aria-label="御剑飞行" hidden>
+        <div id="course">
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sword-icon"/></svg><span id="destination"></span><small id="distance"></small></div>
+          <p id="helm-hint">W 前行 · A D 转向 · Q 降 E 升 · Shift 加速</p>
+        </div>
+        <nav id="sword-actions" aria-label="御剑操控">
+          <button id="land" title="收剑落地 L"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M11 23h10M7 6l6 8 13 1q-3 6-13 5L4 9M13 14l6-6"/></svg>落地</button>
+          <button id="skim" title="飞往瑶海，贴水而行"><svg viewBox="0 0 32 32"><path d="M3 21q3-3 7 0t7 0 7 0 6 0M7 26q3-2 6 0t6 0 6 0M3 15Q14 19 29 4L15 8m14-4-6 10"/></svg>掠水</button>
+          <button id="ascend" title="穿过层云，俯瞰白玉京"><svg viewBox="0 0 32 32"><path d="M13 21H6a4 4 0 0 1 0-8q1-5 6-5m9 0q4 0 5 5c6 0 6 8 0 8h-5M17 28V3l-5 10m5-10 5 10M13 28v-4m8 2v-3"/></svg>穿云</button>
+          <button id="plunge" title="飞上云巅，俯冲掠过瑶海 V"><svg viewBox="0 0 32 32"><path d="M3 3c12 2 12 17 24 19l-6-8m6 8-10 1M2 9c7 .5 8 9 12 11M3 27q3-2 6 0t6 0 6 0 8 0"/></svg>俯冲</button>
+          <button id="sword-view" title="切换第一、第三人称 C" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M2 16Q16-3 30 16 16 35 2 16Z"/><circle cx="16" cy="16" r="5"/></svg>视角</button>
+          <button id="cruise" title="悬停或向前巡航 空格"><svg viewBox="0 0 32 32"><path d="M10 7v18m12-18v18"/></svg><span>悬停</span></button>
+        </nav>
+        <div id="sword-touch">
+          <button id="helm" aria-label="拖动控制前进、后退和转向"><i></i></button>
+          <div><button data-thrust="e">升</button><button data-thrust="shift">疾飞</button><button data-thrust="q">降</button></div>
+        </div>
+      </section>
+      <section id="walking" aria-label="步行与修炼" hidden>
+        <div id="walker-info">
+          <button id="open-scroll" aria-label="道途与境界" aria-haspopup="dialog" title="仙途面板 B">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" opacity=".46"/>
+              <circle id="qi-arc" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" transform="rotate(-90 32 32)"/>
+              <circle cx="32" cy="32" r="23" opacity=".36" stroke-width=".7"/>
+              <use href="#lotus-icon" x="16" y="16"/>
+            </svg>
+            <span><span id="realm-name">炼气</span><small id="walk-place"></small><svg id="book-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+            <span id="qi-count"></span></span>
+          </button>
+          <p id="walk-hint"></p>
+        </div>
+        <nav id="walk-actions" aria-label="行走操控">
+          <button id="meditate" title="打坐修炼或起身 X" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#lotus-icon"/></svg><span>打坐</span><kbd>X</kbd></button>
+          <button id="takeoff" title="御剑起飞 J"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#sword-icon"/></svg>御剑<kbd>J</kbd></button>
+        </nav>
+        <div id="walk-touch">
+          <button id="pace" aria-label="拖动控制步行"><i></i></button>
+          <button id="sprint" title="按住疾行">疾行</button>
+        </div>
+        <div id="concentrate" hidden>
+          <span id="breath-verse"></span>
+          <button id="gather" title="莲心亮起时纳气，空格键"><svg viewBox="0 0 32 32"><use href="#lotus-icon"/></svg><span>纳气</span></button>
+          <button id="advance" hidden title="圆满后按 T 迎劫"><span>突破</span><small></small></button>
+        </div>
+        <div id="ascension" role="status" hidden><span>破境</span><strong></strong><small></small></div>
+        <div id="attune" role="status"></div>
+      </section>
+      <section id="journey-info" aria-live="polite" inert>
+        <p id="journey-kicker"></p><h2 id="journey-name"></h2><p id="journey-description"></p>
+        <div class="actions"><button id="pause-tour">御风穿行</button><button id="nearby-fly">在此漫游</button><button id="back">回到卷首</button></div>
+        <div id="flight-progress" hidden><span id="flight-progress-fill"></span></div>
+      </section>
+      <div id="free-controls" inert>
+        <p id="control-hint"></p>
+        <div class="actions"><button id="detail">近观莲雕</button><button id="resume-tour">跟随云游</button><button id="back-free">回到卷首</button></div>
+      </div>
+      <div id="mobile-flight"><button data-flight="left" aria-label="向左平移">←</button><button data-flight="forward">前进</button><button data-flight="right" aria-label="向右平移">→</button><button data-flight="up">上升</button><button data-flight="back">后退</button><button data-flight="down">下降</button></div>
+    </main>
+    <footer>
+      <button id="overview" class="side" aria-label="俯瞰五城全景"><svg viewBox="0 0 28 28"><path d="m2 6 8-3 8 3 8-3v19l-8 3-8-3-8 3V6Zm8-3v19m8-16v19M4 19l3-5 2 2m3-2 2-4 3 6m3 1 3-6 1 2"/></svg>五城全景</button>
+      <nav id="city-buttons" aria-label="选择仙城"></nav>
+      <button id="catalogue-button" class="side" aria-expanded="false" aria-controls="catalogue"><svg viewBox="0 0 28 28"><path d="M2 5q6-2 12 2 6-4 12-2v18q-6-2-12 2-6-4-12-2V5Zm12 2v18M5 10q3-.8 6 1m6 0q3-1.8 6-1M5 14q3-.8 6 1m6 0q3-1.8 6-1"/></svg>十二楼图录</button>
+    </footer>
+  </div>
+  <button id="restore-ui" title="显示界面 H" aria-label="显示界面" hidden><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+  <div id="shade"></div>
+  <aside id="catalogue" aria-label="十二楼图录" inert><div class="drawer-top"><h2>十二楼图录</h2><button id="close-catalogue" aria-label="关闭图录">✕</button></div><div id="landmark-list"></div></aside>
+  <dialog id="alchemy" class="scroll" aria-labelledby="kiln-title">
+    <button id="close-kiln" class="close-scroll" aria-label="关闭丹房" title="返回 Esc">✕</button>
+    <div class="scroll-art" aria-hidden="true"><div class="kiln-image"><i id="flame"></i><div id="embers"></div></div></div>
+    <section class="scroll-page">
+      <div class="chapter"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#urn-icon"/></svg>太清丹房<svg class="rule" viewBox="0 0 150 20" aria-hidden="true"><path d="M1 10h59m30 0h59M41 10q7-10 19-3t16 3q15-12 34 0M75 4l6 6-6 6-6-6Z"/></svg></div>
+      <div id="recipe-book">
+        <nav id="recipe-tabs" aria-label="选择丹方"></nav>
+        <section class="pill-line">
+          <div id="pill" aria-hidden="true"></div>
+          <div><h2 id="kiln-title"></h2><p id="pill-count"></p></div>
+          <button id="drink-pill" class="gilt">服用</button>
+        </section>
+        <p id="pill-effect"></p>
+        <div class="subhead"><h3>所需灵植</h3><span id="herb-tip">点灵植前往寻药</span></div>
+        <div id="ingredients"></div>
+        <div id="apothecary-status" role="status"></div>
+        <button id="light-kiln" class="cut primary"></button>
+        <div class="scroll-links"><button id="herb-list">五城药囊</button><button id="visit-storm">御剑迎劫 <span>→</span></button></div>
+      </div>
+      <div id="herb-book" hidden>
+        <div class="subhead"><h3>五城药囊</h3><span id="harvest-count"></span></div>
+        <div id="botanicals"></div>
+        <button id="recipes-back" class="gilt">返回丹方</button>
+      </div>
+      <div id="firing" hidden>
+        <h2 id="firing-title"></h2>
+        <ol id="stages"><li>温鼎</li><li>炼化</li><li>凝丹</li></ol>
+        <div class="heat-title"><strong id="heat-name"></strong><span id="heat-level"></span></div>
+        <div id="thermometer" role="meter" aria-label="火候" aria-valuemin="0" aria-valuemax="100"><i></i><span></span></div>
+        <div id="progress-bar"><i></i></div>
+        <p id="firing-line"></p>
+        <button id="fan" class="cut primary"><svg viewBox="0 0 32 32"><path d="M15 29C-4 23 16 13 14 2q10 6 6 17 4-1 5-6 7 10-6 16 4-6-2-12 1 5-4 7Z"/></svg><span>按住添火</span></button>
+        <div class="scroll-links"><button id="auto-fan" aria-pressed="false">自动控火</button><button id="cancel-firing">收火退药</button></div>
+      </div>
+    </section>
+  </dialog>
+  <dialog id="storm-scroll" class="scroll" aria-labelledby="storm-title">
+    <button id="close-storm" class="close-scroll" aria-label="关闭天劫" title="返回 Esc">✕</button>
+    <div class="scroll-art" aria-hidden="true"></div>
+    <section class="scroll-page">
+      <div class="chapter"><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#bolt-icon"/></svg>九霄雷池<svg class="rule" viewBox="0 0 150 20" aria-hidden="true"><path d="M1 10h59m30 0h59M41 10q7-10 19-3t16 3q15-12 34 0M75 4l6 6-6 6-6-6Z"/></svg></div>
+      <h2 id="storm-title">御剑迎劫</h2>
+      <div id="storm-intro">
+        <p id="trial-record"></p>
+        <ol class="scroll-guide">
+          <li><span>壹</span><div>红环锁定后，按住 <kbd>A</kbd> / <kbd>D</kbd> 或左右箭头避雷。</div></li>
+          <li><span>贰</span><div>金环亮起时，按 <kbd>空格</kbd> 、右键或点「结印」引雷。</div></li>
+          <li><span>叁</span><div>灵盾耗尽后中雷会熄灭一盏心灯。按 Q 服避雷丹，至少留一盏即过关。</div></li>
+        </ol>
+        <p id="trial-req"></p>
+      </div>
+      <div id="storm-outcome" hidden><p id="storm-verse"></p><div id="fields"></div><p id="storm-aftermath"></p></div>
+      <div id="storm-choice">
+        <button id="train" class="cut primary">三雷试炼</button>
+        <button id="ascend-trial" class="cut">破境迎劫</button>
+      </div>
+      <div class="scroll-links"><button id="visit-furnace">去丹房</button><button id="go-practise">落地修炼</button><button id="keep-riding" hidden>继续御剑</button></div>
+    </section>
+  </dialog>
+  <section id="trial-hud" tabindex="-1" hidden aria-label="雷劫操控">
+    <div id="cloud-flare" aria-hidden="true"></div>
+    <div class="trial-title"><span id="trial-name"></span><div id="hearts" aria-label="三盏心灯"><i></i><i></i><i></i></div></div>
+    <div id="ward-info"><span id="guard-count"></span><button id="take-pill" hidden>避雷丹</button></div>
+    <div class="strike-track"><span id="storm-round"></span><div id="bolts"></div></div>
+    <button id="storm-pause" title="暂停试炼 Esc" aria-label="暂停试炼"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg></button>
+    <div id="storm-cue"><strong id="omen" role="status"></strong><span id="timing"></span></div>
+    <div id="sky-helm"><button id="turn-left" aria-label="按住向左避雷"><svg viewBox="0 0 32 32"><path d="m21 5-12 11 12 11"/></svg><kbd>A</kbd></button><button id="turn-right" aria-label="按住向右避雷"><svg viewBox="0 0 32 32"><path d="m11 5 12 11-12 11"/></svg><kbd>D</kbd></button></div>
+    <button id="cast" aria-label="结印护身，空格">
+      <svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="49"/><circle cx="52" cy="52" r="41"/><circle id="closing" cx="52" cy="52" r="46" pathLength="100" stroke-dasharray="100"/></svg>
+      <span>结印</span><small>空格</small>
+    </button>
+    <div id="storm-tip"></div>
+  </section>
+  <dialog id="storm-break" aria-labelledby="pause-heading">
+    <h2 id="pause-heading">暂歇云端</h2><p id="pause-body"></p>
+    <button id="storm-resume" class="cut primary">继续迎劫</button>
+    <button id="storm-quit">退出试炼</button>
+  </dialog>
+  <dialog id="journal" class="immortal" aria-label="仙途卷册">
+    <button id="close-journal" type="button" aria-label="合上卷册" title="返回 Esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div id="scroll-host"></div>
+  </dialog>
+  <section id="race-hud" tabindex="-1" aria-label="云海流光试炼" hidden>
+    <div class="race-top"><strong id="race-name"></strong><span id="race-clock"></span><button id="race-pause" aria-label="暂停逐风">暂歇</button></div>
+    <div id="race-rings"></div>
+    <div id="race-grade" aria-label="逐风达标线"><span></span><span></span></div>
+    <div class="race-data"><span id="race-score"></span><span id="race-speed"></span></div>
+    <div id="race-hand"><strong></strong><small></small></div>
+    <div class="run-guide">A / D 横移　·　W / S 升降　·　空格疾飞　·　F 斩晶</div>
+    <div class="race-pad">
+      <button data-race-key="a" aria-label="逐风向左">左</button><button data-race-key="d" aria-label="逐风向右">右</button>
+      <button data-race-key="w">升</button><button data-race-key="s">降</button>
+      <button data-race-key="shift">疾</button><button data-race-key="f">斩</button>
+    </div>
+  </section>
+  <dialog id="help-dialog"><button id="close-help" aria-label="关闭指南">✕</button><h2>云上指南</h2>
+    <p><b>入境</b>「踏入仙途」可立命修行，按 B 或 Tab 打开仙途面板。左侧问道卷可直接循主线引路。「云游观景」可直接漫游和御剑，进度独立。</p>
+    <p><b>照影</b>「道途」可看自己的眉目、衣冠、入定与御剑。进入「问道与图录」的「历练」，点「五城仙谱」即可近观五位仙灵，拖动转身，滚轮或双指缩放，双击复位。</p>
+    <p><b>步行</b>按 L 落地。WASD 行走，按住 Shift 疾行，拖动环顾，滚轮拉近。J 切换御剑和步行。高空或水面会就近寻找落脚处。</p>
+    <p><b>修炼</b>桥边按 F 拜见守阙剑灵，再按 X 打坐。莲心最亮时按空格，首次纳气后即可御剑。连续六次可得三倍聚气。进度只存当前浏览器，请在问道与图录备份。</p>
+    <p><b>丹房</b>按 R 查看丹方，点灵植前往对应仙城。靠近花株按 F 采撷。开炉后按住空格添火，松开降温，把火候留在青色区间，也可以选自动控火。</p>
+    <p><b>洞府</b>按 B 打开「洞府」。以灵石和五城灵材升阶，解锁药圃、丹方、法坛与仙市。聚灵玉阵升到三阶后，在玉京打坐可见星纹。</p>
+    <p><b>问剑</b>首次纳气后，向五城仙灵发起问剑。A / D 横移，Q 降 E 升，Shift 疾闪。左键轻点或 F、Z 出剑，1 重剑破盾，2 施展绝技，3 或空格格挡。Esc 暂停。</p>
+    <p><b>天劫</b>圆满后按 T 迎劫，也可选六境试剑。红环锁定后按住 A / D 避雷，金环合拢按空格或右键结印。连引两雷或遭心魔时，按 1 或左键出剑。Q 避雷丹，2 引雷剑符，3 九转神霄丹，Esc 暂停。失利退至圆满八成道行，可打坐、服丹或听琴疗伤。</p>
+    <p><b>逐风</b>御剑后选「逐风试炼」。自动沿航线前进，A / D 换道，W / S 升降，松手回中，空格疾飞，左键瞄准、F 或 Z 斩晶。初试推荐「瑶海掠影」。</p>
+    <p><b>知交</b>与仙灵问道、赠礼、完成委托。情谊达四十可追寻沉海旧事，达八十可得信物，飞升时有人为你引路。五分钟一轮云海天象，点问道卷下的天象可循迹。</p>
+    <p><b>机缘</b>靠近仙灵、剑碑、流光灵匣或奇遇按 F。参碑和奇遇可获各城灵印，六碑、五印、炼丹或得宝后，渡劫圆满时可登凌霄绝顶飞升。</p>
+    <p><b>画质</b>按 G 或点右上角山形图标，查看帧率和显卡。默认自动调节，转动视角时若感觉卡顿，可选「流畅」。</p>
+    <p><b>御剑</b>按 J 起剑或落地。W / S 进退，A / D 转向，Q 降 E 升。金丹后点击目标或按 Z 出剑，F 优先交互。筑基后按住 Shift 疾飞。拖动调整方向和俯仰，滚轮调节跟随距离。触屏可用左侧摇杆和右侧升降键。</p>
+    <p><b>引路</b>点掠水、穿云、俯冲、城名或楼名自动飞往。随时拖动或按移动键接管。空格悬停或巡航，C 切换视角，选「收剑漫游」继续自由观景。</p>
+    <p><b>俯冲</b>御剑时按 V 飞上云巅，俯冲至瑶海，转过蓬莱穿回天门。手动飞行时，在高处按住 Shift 和 Q 压剑俯冲，松开 Q 改为平飞，按 E 拉起。</p>
+    <p><b>御风</b>从南天门沿云桥穿过凌霄楼。拖动画面或按移动键，随时接管飞行。</p>
+    <p><b>漫游</b>拖动环顾，滚轮进退。W A S D 移动，Q 下降，E 上升，按住 Shift 加速。触屏可长按方向键。</p>
+    <p><b>近赏</b>自在漫游时点「近观莲雕」，再点同一位置切换景致。按 1 至 6 直达莲雕、琉璃檐、回廊、藻井、莲灯和檐下。按 7 远望群峰，8 贴近玉栏，9 到云涧观瀑，0 到瀑口看崖松。</p>
+    <p><b>寻楼</b>在下方选择仙城或打开十二楼图录。拖动绕行，滚轮或双指缩放。</p>
+    <p><b>观景</b>右上角可切换昼夜和全屏。点声波图标，分别调节交互音效和环境音。H 隐藏界面，Esc 回到卷首。</p>
+    <button id="help-done" class="cut primary">知道了</button>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="vendor/three.min.js"></script>
+  <script src="world.js"></script>
+  <script src="yubi.js"></script>
+  <script src="gate.js"></script>
+  <script src="imperial.js"></script>
+  <script src="karst.js"></script>
+  <script src="garden.js"></script>
+  <script src="spirit.js"></script>
+  <script src="atmosphere.js"></script>
+  <script src="lotus.js"></script>
+  <script src="veil.js"></script>
+  <script src="nephrite.js"></script>
+  <script src="ranges.js"></script>
+  <script src="mist.js"></script>
+  <script src="mirror.js"></script>
+  <script src="effects.js"></script>
+  <script src="navigation.js"></script>
+  <script src="flight.js"></script>
+  <script src="blade.js"></script>
+  <script src="wind-silk.js"></script>
+  <script src="head-data.js"></script>
+  <script src="ambient-data.js"></script>
+  <script src="visage.js"></script>
+  <script src="lotus-robes.js"></script>
+  <script src="rider.js"></script>
+  <script src="skimming.js"></script>
+  <script src="sword-ui.js"></script>
+  <script src="footing.js"></script>
+  <script src="spirit-breath.js"></script>
+  <script src="chronicle.js"></script>
+  <script src="dao.js"></script>
+  <script src="herbarium.js"></script>
+  <script src="tempest.js"></script>
+  <script src="cultivation.js"></script>
+  <script src="estate.js"></script>
+  <script src="walk-ui.js"></script>
+  <script src="resonance.js"></script>
+  <script src="pond.js"></script>
+  <script src="blossoms.js"></script>
+  <script src="encounters.js"></script>
+  <script src="quality.js"></script>
+  <script src="detail-budget.js"></script>
+  <script src="path-ui.js"></script>
+  <script src="quests.js"></script>
+  <script src="omen.js"></script>
+  <script src="gestures.js"></script>
+  <script src="immortals.js"></script>
+  <script src="hermit.js"></script>
+  <script src="sites.js"></script>
+  <script src="ascension.js"></script>
+  <script src="trials.js"></script>
+  <script src="duel.js"></script>
+  <script src="combat.js"></script>
+  <script src="looking-glass.js"></script>
+  <script src="scrolls.js"></script>
+  <script src="journal.js"></script>
+  <script src="game-ui.js"></script>
+  <script src="experience.js"></script>
+</body>
+</html>

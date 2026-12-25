@@ -1,0 +1,105 @@
+/* 九霄 · 试剑说明和六境切换 */
+#storm-scroll .scroll-page {padding-block:clamp(19px,3.1vh,38px)}
+#storm-scroll .chapter {margin-bottom:.85em}
+#storm-scroll h2 {font-size:clamp(35px,3.55vw,59px)}
+#storm-scroll #trial-record {margin:.65em 0 .96em}
+#storm-scroll .scroll-guide {gap:.79em}
+#storm-scroll .scroll-guide li {gap:.75em;line-height:1.55}
+#storm-scroll #trial-req {margin:.78em 0;padding:.73em 0 0;min-height:auto;color:#f3dcc1}
+#storm-lessons {margin:1em 0;color:var(--jade)}
+#storm-lessons:before {content:"六境试剑　·　切磋不耗丹符与修为";display:block;font-size:.88em;letter-spacing:.06em;color:#aacdcf}
+#storm-lessons>div {display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:.45em 0}
+#storm-lessons button {font-size:.96em;letter-spacing:.09em;border-bottom:1px solid #9cd8ed40;min-height:2.45em}
+#storm-lessons button[aria-pressed="true"] {color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent,#ebcb7d23)}
+#storm-lessons p {margin:.48em 0;line-height:1.43;min-height:2.86em;font-size:.91em;color:var(--jade)}
+#trial-hud #ward-info {flex-direction:column;align-items:flex-start;gap:.55em;max-width:22vw}
+#trial-hud #guard-count {line-height:1.42}
+#trial-hud #ward-info button {font-size:1em;background:#08193395;color:#ffedc5;border:1px solid #f5d28e65;height:max(2.32em,36px);letter-spacing:.03em;padding:.32em .67em;white-space:nowrap}
+#trial-hud #ward-info button:disabled {color:#d0dfef;opacity:.7}
+#bolts .cleaved {background:#ffe484;box-shadow:0 0 8px #ffdf90}
+#sky-vow {position:absolute;bottom:max(5.2vh,26px);left:50%;translate:-50% 0;width:max-content;max-width:46vw;text-align:center;font-size:clamp(15px,1.16vw,23px);text-wrap:balance;white-space:normal;line-height:1.65;color:#ffdfa1;letter-spacing:.07em}
+#sky-tracks {display:flex;position:relative;justify-content:center;gap:4px;width:min(100%,182px);margin:.72em auto 0;padding-bottom:5px}
+#sky-tracks i {width:33.3333%;font:14px/1.65 var(--serif);background:linear-gradient(transparent,#952640db);color:#ffcfbe;border-bottom:1px solid #ffa994}
+#sky-tracks i.clear {color:#ceffef;border-color:#afffd3;background:linear-gradient(transparent,#127b6bdb)}
+#sky-tracks b {position:absolute;bottom:0;width:8px;height:8px;border:1px solid #fff5c8;transform:translate(-50%,0) rotate(45deg);background:#fff3bc;box-shadow:0 0 8px #ffe065}
+#sky-cut {position:absolute;right:calc(var(--edge) + clamp(106px,8.4vw,151px) + 18px);bottom:max(6vh,env(safe-area-inset-bottom),25px);width:clamp(82px,7.6vw,120px);aspect-ratio:1;border-radius:50%;border:1px solid #ffde9c;outline:1px solid #ffde9c88;outline-offset:3px;flex-direction:column;gap:.11em;touch-action:none;letter-spacing:.05em;font:clamp(19px,1.53vw,32px) var(--serif);background:radial-gradient(#5c3945d9,#7e552ee6);color:#fff7cb;box-shadow:0 0 22px #ffb8147f,inset 0 0 20px #ffde9a72}
+#sky-cut small {font:clamp(14px,1vw,17px) var(--serif)}
+#sky-cut:disabled {color:#c0ddee;outline:none;box-shadow:inset 0 0 12px #aed9ff44;background:#0c213c99;border-color:#bddee07f}
+#trial-hud #storm-tip {width:max-content;max-width:46vw;letter-spacing:.07em;font-size:clamp(15px,1.13vw,22px)}
+#trial-hud #omen {font-size:clamp(28px,2.9vw,58px)}
+#trial-hud.ended :is(#sky-cut,#ward-info) {visibility:hidden}
+#trial-hud.last-thunder:before,#trial-hud.last-thunder:after {content:"";position:absolute;inset:0 0 auto;height:3.1vh;background:linear-gradient(#020819,#061328a6);pointer-events:none}
+#trial-hud.last-thunder:after {inset:auto 0 0;transform:rotate(180deg)}
+@media (max-height:770px) and (min-width:781px) {
+  #storm-scroll .scroll-page {padding-block:16px;font-size:15px}
+  #storm-scroll .chapter {margin-bottom:9px}
+  #storm-scroll #trial-record,#storm-scroll #trial-req {margin:.55em 0}
+  #storm-scroll .scroll-guide {gap:.57em}
+  #storm-lessons {margin:.6em 0}
+  #storm-scroll #storm-choice .cut {height:44px}
+}
+@media (max-width:1050px) {
+  #trial-hud #storm-tip,#sky-vow {max-width:38vw}
+  #sky-helm {gap:11px}
+  #sky-helm button {width:68px;height:68px}
+  #cast {width:92px}
+  #sky-cut {width:74px;right:calc(var(--edge) + 106px)}
+  #trial-hud #omen {font-size:26px;letter-spacing:.04em}
+}
+@media (max-width:780px) and (orientation:portrait),(max-aspect-ratio:4/5) {
+  #storm-scroll .scroll-art {flex-basis:clamp(118px,19dvh,199px)}
+  #storm-scroll .scroll-page {padding-block:12px 18px}
+  #storm-scroll .scroll-guide {gap:.58em}
+  #storm-scroll h2 {font-size:32px}
+  #storm-scroll #trial-record {margin:.55em 0 .7em}
+  #storm-lessons {margin:.72em 0}
+  #storm-scroll #trial-req {margin:.72em 0}
+  #storm-scroll #storm-choice {gap:.72em}
+  #storm-scroll #storm-choice .cut {font-size:1.03em}
+}
+@media (max-width:760px) and (min-height:530px),(max-aspect-ratio:9/10) {
+  .trial-title {gap:8px;flex-direction:column;align-items:flex-start}
+  #trial-name {font-size:clamp(15px,4.35vw,21px);letter-spacing:.03em}
+  #hearts {gap:6px}
+  #hearts i {width:12px;height:12px}
+  .strike-track {font-size:clamp(14px,3.76vw,19px);letter-spacing:.06em;white-space:nowrap;left:54%}
+  #trial-hud #bolts {gap:4px}
+  #trial-hud #bolts i {width:3.3vw}
+  #trial-hud #storm-cue {top:max(112px,17vh)}
+  #trial-hud #omen {font-size:clamp(21px,5.86vw,28px);max-width:52vw;white-space:normal;text-wrap:balance;line-height:1.3}
+  #trial-hud #timing {font-size:clamp(13px,3.31vw,17px);letter-spacing:.012em}
+  #trial-hud #sky-vow {max-width:90vw;bottom:calc(max(5vh,env(safe-area-inset-bottom),22px) + 112px);font-size:14px;line-height:1.45;letter-spacing:0}
+  #trial-hud #storm-tip {max-width:92vw;bottom:calc(max(5vh,env(safe-area-inset-bottom),22px) + 112px);font-size:15px}
+  #trial-hud #ward-info {top:max(13vh,85px);max-width:22vw;font-size:13px;gap:5px;letter-spacing:0}
+  #trial-hud #ward-info button {height:38px;font-size:12px;padding:.24em .28em;letter-spacing:0}
+  #sky-helm,#cast,#sky-cut {bottom:max(5vh,env(safe-area-inset-bottom),22px)}
+  #sky-helm {gap:2.1vw}
+  #sky-helm button {width:min(16.7vw,68px);height:min(16.7vw,68px)}
+  #cast {width:min(23.5vw,95px)}
+  #sky-cut {width:min(18.9vw,77px);right:calc(var(--edge) + min(23.5vw,95px) + 3.25vw);font-size:18px}
+  #sky-cut small {font-size:13px}
+}
+@media (max-height:560px) and (orientation:landscape) {
+  #storm-scroll h2 {font-size:28px}
+  #storm-scroll .scroll-page {font-size:14px}
+  #storm-scroll .chapter {margin-bottom:.44em}
+  #trial-name {font-size:18px}
+  #trial-hud #storm-cue {top:22%}
+  #trial-hud #omen {font-size:22px;letter-spacing:.06em}
+  #trial-hud #ward-info {top:55px;gap:4px;font-size:13px;max-width:23vw}
+  #trial-hud #ward-info button {height:32px;font-size:12px}
+  .strike-track {font-size:15px}
+  #trial-hud #storm-tip {max-width:39vw;font-size:14px;letter-spacing:.03em}
+  #sky-helm button {width:53px;height:53px}
+  #cast {width:73px}
+  #sky-cut {width:60px;right:calc(var(--edge) + 85px);font-size:17px}
+  #sky-cut small {font-size:12px}
+  #sky-tracks {margin:.22em auto 0}
+  #sky-vow {font-size:13px;line-height:1.4}
+}
+#trial-hud.last-thunder #storm-cue {top:max(14vh,76px)}
+@media (max-height:470px) and (orientation:landscape) {
+  #trial-hud.last-thunder #storm-cue {top:58px}
+  #trial-hud.last-thunder #storm-round {font-size:14px}
+  #trial-hud.last-thunder #bolts {margin-top:5px}
+}

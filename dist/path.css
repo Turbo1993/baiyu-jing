@@ -1,0 +1,308 @@
+/* Thin gilt lines, moonlit ink and cinnabar. Keep exploration controls off the horizon. */
+#loading-world{display:none}
+.awakening #loading-world{display:grid;gap:.91em;place-items:center;position:absolute;left:0;right:0;bottom:0;height:clamp(42px,4.02vw,74px);color:#ecfbfa;letter-spacing:.21em;font-size:clamp(16px,1.23vw,24px);text-shadow:0 1px 6px #00182c}
+.awakening #loading-world i{display:block;width:73%;height:2px;background:linear-gradient(90deg,#e9b571,#fff9d6 var(--progress,4%),#b4e0db55 var(--progress,4%));box-shadow:0 1px 16px #f6d28929}
+.awakening :is(.choices,#encounters,header,footer){visibility:hidden}
+#dao-tools{display:contents}
+#journal #way-record{color:#e8d29f;font-size:15px}
+.save-actions{display:flex;align-items:center;gap:15px;margin-top:11px}
+.save-actions button{flex:1;min-height:41px;font-size:15px;letter-spacing:.09em;background:#081c2e66;color:#fff1ca;border:1px solid #ffebb158}
+#restore-check{margin-top:14px;border-top:1px solid #a1d9d847}
+#restore-check p{font-size:15px;margin:9px auto}
+#restore-check #do-restore{background:#d7eeeb;color:#0b2433}
+#journal{scrollbar-width:thin;scrollbar-color:#afd9d55e transparent}
+#hero #encounters{gap:0}
+#hero #encounters button{flex-direction:column;gap:.34em;min-width:10%;min-height:48px;padding:0 .12em;letter-spacing:.11em;font-size:clamp(15px,1.08vw,22px)}
+#hero #encounters svg{height:1.87em;width:1.87em}
+#hero #dao-tools button{color:#fff3cd}
+#hero #dao-tools kbd,#hero #elixir-clock{display:none}
+.entered #dao-tools{display:flex;position:absolute;top:max(12.5vh,84px);left:var(--edge);gap:1.27em;align-items:center;color:#fffaeb;font-size:clamp(16px,1.16vw,22px);isolation:isolate;transition:opacity .45s}
+.entered #dao-tools:before,#herb-guide:before{content:"";position:absolute;inset:-52% -38%;background:radial-gradient(ellipse,#001230bc 0,#021c3672 41%,transparent 71%);z-index:-1}
+.touring.idle #dao-tools{opacity:.08}
+.entered #dao-tools button,#herb-guide{gap:.43em;text-shadow:0 1px 4px #051525,0 0 7px #052035;min-height:43px}
+.entered #dao-tools svg{width:1.86em;height:1.86em;color:#ffde9f;filter:drop-shadow(0 1px 4px #00152a)}
+.entered #dao-tools kbd,#pick-herb kbd,.scroll kbd{font:14px Georgia,var(--serif);letter-spacing:.03em;color:#f8fffa;border:1px solid #dbf4ed80;border-radius:5px;padding:2px 5px}
+#elixir-clock{color:#eaffec;position:absolute;top:108%;left:0;white-space:nowrap;text-shadow:0 1px 4px #001220,0 0 7px #001325}
+#hero #dao-tools .ready svg,.entered #dao-tools .ready svg{color:#acf6ea;filter:drop-shadow(0 0 6px #69efd9)}
+#pick-herb{position:fixed;z-index:1;min-height:43px;gap:.45em;color:var(--specimen,#d8fff9);font-size:clamp(15px,1.12vw,20px);padding:0 14px;background:linear-gradient(105deg,#03162eee,#103047dc);border:1px solid #d3f1ee84;border-radius:30px;box-shadow:0 3px 20px #0212284a;white-space:nowrap;letter-spacing:.05em;translate:-50% -50%;pointer-events:auto}
+#pick-herb:after{content:"";position:absolute;top:100%;height:17px;width:1px;background:linear-gradient(currentColor,transparent)}
+#pick-herb svg{width:1.4em;height:1.4em}
+#herb-guide{position:fixed;z-index:1;left:50%;top:11vh;translate:-50% 0;display:flex;align-items:center;justify-content:center;color:#ffffdf;letter-spacing:.05em;white-space:nowrap;font-size:clamp(15px,1.11vw,21px)}
+#herb-guide button{width:34px;height:34px;font:15px var(--serif);padding-left:5px;color:#b8e5e6}
+/* Illustrated scrolls overlay a paused world. */
+dialog.scroll{--gold:#f6d89d;--jade:#b2ebe0;--pale:#c5d7d9;--filigree:#e5c48958;padding:0;width:min(1160px,93vw);max-width:none;max-height:min(94dvh,820px);height:min(714px,89dvh);min-height:min(570px,92dvh);border:1px solid #e2c5908c;overflow:hidden;backdrop-filter:none;color:#f1fafa;background:radial-gradient(ellipse at 62% 10%,#1c455c,transparent 65%),#081d32;box-shadow:0 14px 135px #020d21cc;border-radius:3px;text-shadow:0 1px 5px #00122775}
+dialog.scroll[open]{display:grid;grid-template-columns:52% 48%}
+dialog.scroll::backdrop,#storm-break::backdrop{background:#020e20bf}
+.scroll-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;height:100%;background:#0a1e34;container-type:size}
+.kiln-image{position:absolute;left:50%;top:50%;width:max(100cqw,100cqh);aspect-ratio:1;translate:-50% -50%;background:url("art/jade-furnace.webp") center/cover}
+#flame{display:block;position:absolute;top:55.8%;left:50%;width:35%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff8ac 1%,#ffb63b 14%,#ff6500b0 37%,#ff8f3000 69%);opacity:.12;mix-blend-mode:screen;transition:opacity .18s}
+#embers{display:none;position:absolute;inset:0}
+.fired #embers{display:block}
+#embers i{position:absolute;left:50%;top:53%;background:#fffbd2;border-radius:50%;box-shadow:0 0 4px 1px #ffa337,0 0 7px #ff5d08;width:2.7px;height:2.7px;animation:ember-dance var(--period) ease-out var(--lag) infinite both}
+@keyframes ember-dance{0%{opacity:0;transform:translate(var(--start),14px)}22%{opacity:.93}100%{opacity:0;transform:translate(var(--drift),var(--lift))}}
+#storm-scroll .scroll-art{background:#1d374c url("art/sky-trial.webp") center/cover}
+.scroll-art:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 63px #03152b69;pointer-events:none;background:linear-gradient(90deg,transparent 88%,#081d324d)}
+.scroll-art:before{content:"";position:absolute;inset:0 0 0 auto;width:2px;background:linear-gradient(transparent,#f9e3af 24%,#bb9b66 69%,transparent);z-index:1}
+.close-scroll{position:absolute;right:18px;top:17px;width:36px;height:36px;z-index:2;color:#f7ebd3;border:1px solid #cdeae677;border-radius:50%;background:#09223c99;font-size:16px;letter-spacing:0}
+.scroll-page{align-self:center;width:100%;max-height:100%;min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d0b57d70 transparent;padding:clamp(24px,4.5vh,48px) clamp(28px,4vw,67px);font-size:clamp(16px,1.13vw,19px)}
+.scroll p{font-size:.94em;color:var(--pale);margin:.62em 0;line-height:1.68;letter-spacing:.035em}
+.scroll h2{font:clamp(36px,3.25vw,53px)/1.2 Brush,var(--serif);letter-spacing:.085em;color:#f5fff8;margin:0}
+.scroll h3{font-size:1.08em;letter-spacing:.14em;font-weight:400;margin:0}
+.scroll button:disabled{cursor:default;opacity:.6;filter:none;transform:none}
+.scroll .chapter{display:flex;gap:.6em;align-items:center;font-size:1.07em;letter-spacing:.24em;color:var(--gold);margin-bottom:clamp(16px,3.1vh,35px)}
+.chapter svg{width:1.62em;height:1.62em}
+.chapter .rule{width:34%;height:1em;stroke-width:1}
+.scroll .cut,#storm-break .cut{font:1.12em var(--serif);width:100%;height:clamp(46px,6vh,60px)}
+.scroll .cut:hover{transform:none;filter:brightness(1.11)}
+.gilt{border:1px solid #dabf847d;padding:.57em 1.08em;color:var(--gold);background:#ffd89209;white-space:nowrap;font-size:.96em}
+.gilt:not(:disabled):hover{background:#ffe59b1c}
+.scroll-links{display:flex;gap:1.9em;justify-content:center;align-items:center;margin-top:clamp(11px,1.8vh,24px)}
+.scroll-links button{font-size:.93em;position:relative;height:35px;color:#d6eee8}
+.scroll-links button+button:before{content:"";position:absolute;height:13px;width:1px;background:#decead6e;left:-.95em}
+.scroll-links button:hover{color:var(--gold)}
+#recipe-tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--filigree);gap:.38em;margin-bottom:clamp(17px,3vh,32px)}
+#recipe-tabs button{flex:1;gap:.32em;color:#b5cccf;white-space:nowrap;font-size:1.02em;position:relative;padding:.47em 0 .84em;letter-spacing:.08em}
+#recipe-tabs button:before{content:"";border-radius:50%;width:.55em;height:.55em;opacity:.78;background:var(--pearl);box-shadow:0 0 8px var(--pearl)}
+#recipe-tabs button[aria-pressed=true]{color:var(--pearl)}
+#recipe-tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--pearl);box-shadow:0 1px 12px #abcab679}
+.pill-line,.subhead,.heat-title{display:flex;align-items:center;gap:1em}
+#pill{width:clamp(49px,5.8vw,89px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(ellipse at 34% 22%,#fff 1%,#fff6 13%,transparent 16%),radial-gradient(ellipse at 63% 83%,var(--pearl),#ffffff00 46%),radial-gradient(circle at 42% 32%,var(--pearl),#314353 65%,var(--pearl) 83%);box-shadow:inset 0 0 0 1px #ffffe059,inset 0 0 7px var(--pearl),0 0 21px -7px var(--pearl),0 11px 18px -7px #011324}
+#pill:before,#pill:after{content:"";position:absolute;inset:37% -1% 36%;border-bottom:2px solid #fff9d990;border-radius:50%;rotate:-33deg}
+#pill:after{inset:28% 3%;border-width:1px;rotate:-31deg}
+#pill-count{margin:.22em 0 0;color:var(--pearl);font-size:.88em}
+#drink-pill{margin-left:auto}
+#pill-effect{min-height:3.35em;margin:.94em 0}
+.subhead,.heat-title{justify-content:space-between;color:#f0e6cb}
+.subhead span{font-size:.82em;color:#b1cbcf;letter-spacing:.035em}
+#ingredients{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:12px}
+.botanic{display:flex;align-items:center;justify-content:flex-start;position:relative;gap:.62em;padding:.64em .61em;background:linear-gradient(110deg,#94ded612,transparent);border-block:1px solid #b2d9de42;text-align:left;letter-spacing:.05em}
+.botanic svg{width:2.38em;height:2.5em;color:var(--flower);stroke-width:1.65;filter:drop-shadow(0 0 5px #bbf2ea45)}
+.botanic strong,.botanic small{display:block;font-weight:400;white-space:nowrap}
+.botanic strong{color:var(--flower);font-size:.98em}
+.botanic small{margin-top:.21em;font-size:.83em;color:#e4e6d4}
+.botanic em{margin-left:auto;color:#f2e4c4;font:normal .93em var(--serif)}
+.botanic:after{content:"";flex-shrink:0;width:6px;height:6px;border:solid #f3dca7;border-width:1px 1px 0 0;rotate:45deg;margin:0 .16em 0 0}
+.botanic:hover{background-color:#9adbc612}
+#botanicals{display:grid;gap:8px;margin:1.17em 0}
+#botanicals .botanic{padding:.49em .81em}
+#botanicals .botanic svg{margin-right:.48em}
+#botanicals em{font-size:.83em}
+#recipes-back{width:100%}
+#apothecary-status{font-size:.9em;color:var(--gold);min-height:3.58em;line-height:1.53;display:flex;align-items:center}
+#firing-title{margin:0}
+#stages{list-style:none;display:flex;justify-content:space-between;align-items:center;margin:2em 0 2.4em;padding:0;color:#abc2c6}
+#stages li{display:flex;align-items:center;gap:9px;letter-spacing:.12em;flex:1;white-space:nowrap}
+#stages li:last-child{flex:none}
+#stages li:before{content:"";width:9px;height:9px;rotate:45deg;border:1px solid currentColor}
+#stages li:not(:last-child):after{content:"";height:1px;background:#f7e2c54a;flex:1;margin-right:9px}
+#stages .now{color:var(--gold)}
+#stages .past{color:var(--jade)}
+#stages :is(.now,.past):before{background:currentColor;box-shadow:0 0 10px currentColor}
+.heat-title{font-size:1.16em;letter-spacing:.08em}
+.heat-title strong{font-weight:400}
+#heat-level{font:italic 1.1em Georgia;color:#ffeac5}
+#thermometer{height:18px;background:linear-gradient(90deg,#487591,#626372 56%,#a75232);position:relative;margin:1.12em 0 1.5em;border-radius:4px}
+#thermometer i,#thermometer span{position:absolute;top:-3px;bottom:-3px;border-radius:3px}
+#thermometer i{border:1px solid #adffea;background:linear-gradient(#53d8bd,#217e70);box-shadow:0 0 8px #96f9d65c}
+#thermometer span{background:#fffbd4;width:5px;translate:-50% 0;top:-7px;bottom:-7px;box-shadow:0 0 5px #ffaa4f,0 0 0 1px #7d3d1573}
+#progress-bar{height:3px;background:#e1f8f332}
+#progress-bar i{display:block;transform-origin:left;height:100%;background:var(--gold)}
+#firing-line{min-height:3.4em;margin:1.35em 0;line-height:1.75}
+#fan{touch-action:none}
+#fan.hot{filter:sepia(.9);transform:scale(.985)}
+#auto-fan[aria-pressed=true]{color:#a6f7e4}
+#storm-scroll .chapter{margin-bottom:1.8em}
+#storm-scroll h2{font-size:clamp(44px,4vw,67px)}
+#trial-record,#storm-verse{color:var(--gold);margin:1.15em 0 1.54em}
+.scroll-guide{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.12em}
+.scroll-guide li{display:flex;align-items:center;gap:1.02em;line-height:1.68;letter-spacing:.031em;text-wrap:pretty}
+.scroll-guide li>span{flex:none;width:2em;height:2em;text-align:center;line-height:2;border:1px solid var(--filigree);border-radius:50%;color:var(--gold)}
+.scroll-guide kbd{padding:1px 4px}
+#trial-req,#storm-aftermath{border-top:1px solid #bddbd735;padding-top:1.13em;margin:1.42em 0 1.28em;min-height:3.35em}
+#storm-choice{display:flex;gap:1.12em}
+#storm-choice .primary{order:-1}
+#fields{display:flex;gap:1em;text-align:center;margin:1.92em 0;justify-content:space-evenly}
+#fields strong{display:block;font:2.16em Georgia;margin:.2em 0;color:var(--gold)}
+#fields span{font-size:.91em;color:var(--jade)}
+/* Trial HUD. The danger telegraph is projected onto the sword plane. */
+.trialling #interface,.trialling #toast,.trialling #restore-ui{display:none}
+#trial-hud{position:fixed;inset:0;isolation:isolate;overflow:hidden;outline:none;color:white;touch-action:none;text-shadow:0 1px 4px #05172f,0 0 12px #061132;background:linear-gradient(#031229a8,transparent 25%,transparent 71%,#03122aaa)}
+#cloud-flare{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse,#ab8aef00 38%,#8c1f52 100%);opacity:0}
+.trial-title,.strike-track,#storm-pause{position:absolute;top:max(5vh,env(safe-area-inset-top),20px)}
+.trial-title{left:var(--edge);display:flex;align-items:center;gap:1.34em}
+#trial-name{font:clamp(26px,2.37vw,44px) Brush,var(--serif);letter-spacing:.14em;color:#ffebbc}
+#hearts,#bolts{display:flex;gap:8px;justify-content:center}
+#hearts i{display:block;width:16px;height:16px;rotate:45deg;border-radius:4% 70% 65%;border:1px solid #f8e6bd;color:#fff2b4;background:radial-gradient(#fff,#ffc648);box-shadow:0 0 9px #ffca63}
+#hearts i.out{background:#2635529e;box-shadow:none;border-color:#c3c1c1b5}
+.strike-track{left:50%;translate:-50% 0;text-align:center;font-size:clamp(17px,1.51vw,28px);letter-spacing:.15em}
+#bolts{gap:6px;margin-top:12px}
+#bolts i{height:3px;width:clamp(30px,4.45vw,90px);background:#e5f8f955;transform:skewX(-17deg)}
+#bolts .bound{background:#a0f8e9;box-shadow:0 0 6px #a0f8e9}
+#bolts .broken{background:#ff846c}
+#bolts .next{background:linear-gradient(90deg,#ffe189 var(--charge),#c6dae950 var(--charge))}
+#storm-pause{right:var(--edge);width:44px;height:44px;border:1px solid #f2e4c38a;border-radius:50%;background:#071d34a8}
+#storm-cue{position:absolute;top:19%;left:50%;translate:-50% 0;white-space:nowrap;text-align:center;isolation:isolate}
+#storm-cue:before,#storm-tip:before{content:"";position:absolute;inset:-58% -60%;background:radial-gradient(ellipse,#021535b5,transparent 70%);z-index:-1}
+#omen{display:block;font:clamp(32px,3vw,63px)/1.35 Brush,var(--serif);letter-spacing:.12em;color:#f3ffff}
+#timing{font-size:clamp(16px,1.24vw,26px);letter-spacing:.1em;color:#fff3db}
+#storm-tip{position:absolute;bottom:max(5.2vh,26px);left:50%;translate:-50% 0;letter-spacing:.12em;isolation:isolate;font-size:clamp(16px,1.16vw,23px);line-height:1.45;text-align:center}
+#sky-helm,#cast{position:absolute;bottom:max(6vh,env(safe-area-inset-bottom),25px)}
+#sky-helm{left:var(--edge);display:flex;gap:20px}
+#sky-helm button,#cast{touch-action:none;border-radius:50%;background:radial-gradient(#173a55bd,#05182edf);border:1px solid #e3e7d89c;flex-direction:column;gap:5px;letter-spacing:.07em;box-shadow:inset 0 0 26px #78c7d42e,0 2px 18px #0013234a}
+#sky-helm button{width:78px;height:78px}
+#sky-helm kbd{font:17px Georgia}
+#sky-helm button.down{color:#ffeeac;background:#296375e8}
+#cast{width:clamp(106px,8.4vw,151px);aspect-ratio:1;right:var(--edge);border:0;gap:0;font-size:clamp(24px,1.9vw,40px);color:#e7eaff}
+#cast small{font:14px var(--serif);margin-top:4px}
+#cast svg{position:absolute;inset:0;width:100%;height:100%;color:inherit;stroke-width:1}
+#closing{stroke:#f5d487;stroke-width:3;transform-origin:center;transform:rotate(-90deg)}
+#trial-hud.ready #cast{color:#fff6cf;background:#6a491dda;box-shadow:0 0 23px #ffcc6d90,inset 0 0 26px #f4bd59c4}
+#trial-hud.ready #omen{color:#ffebac}
+#trial-hud.ended :is(#sky-helm,#cast,#storm-pause,#storm-tip){visibility:hidden}
+#trial-hud.ended #omen{color:#ffe8b2;font-size:clamp(40px,4.2vw,80px)}
+#trial-hud.ended #storm-cue{top:16%}
+#trial-hud #storm-tip:empty{display:none}
+#trial-hud.bound #cast{color:#b2fff0;box-shadow:0 0 22px #7cfce97d,inset 0 0 18px #5cfaed88}
+#storm-break{text-align:center}
+#storm-break h2{font:44px Brush,var(--serif)}
+#storm-quit{padding:15px;margin-top:8px}
+
+@media(max-height:730px) and (min-width:781px){
+ dialog.scroll{width:min(1070px,94vw);height:92dvh}
+ .scroll-page{font-size:16px;padding:22px clamp(29px,3.13vw,50px)}
+ .scroll .chapter,#storm-scroll .chapter{margin-bottom:16px}
+ #recipe-tabs{margin-bottom:17px}
+ #pill-effect{margin:.63em 0;min-height:3.25em}
+ .scroll-links{margin-top:9px}
+ .scroll-guide{gap:.7em}
+ #trial-req,#storm-aftermath{padding-top:.8em;margin:.9em 0}
+ #trial-record,#storm-verse{margin:.62em 0 1em}
+}
+@media(max-width:1010px){
+ dialog.scroll[open]{grid-template-columns:46% 54%}
+ .scroll-page{font-size:16px;padding-inline:25px}
+ #ingredients{gap:6px}
+ .botanic{padding:.72em .5em;gap:.39em}
+ .botanic svg{width:2.03em}
+ #storm-tip{max-width:40vw}
+}
+@media(max-width:780px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ dialog.scroll[open]{display:flex;flex-direction:column;width:min(94vw,580px);height:min(95dvh,990px);max-height:95dvh;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ddbd7577 transparent;overscroll-behavior:contain}
+ .scroll-art{height:clamp(165px,33dvh,420px);min-height:0;min-width:100%;flex:1 0 175px;max-height:99vw;container-type:size}
+ .scroll-art:before{display:none}
+ .scroll-art:after{background:linear-gradient(0deg,#143249,transparent 20%);box-shadow:none}
+ .scroll .close-scroll{top:10px;right:10px;background:#04192ed4}
+ .scroll-page{margin-block:auto;padding:14px clamp(16px,5.1vw,36px) 15px;overflow:visible;max-height:none;flex:none;font-size:clamp(15px,3.86vw,18px)}
+ .scroll .chapter,#storm-scroll .chapter{position:absolute;top:16px;left:18px;font-size:17px;color:#ffefce;text-shadow:0 1px 5px #001021,0 1px 15px #001021;isolation:isolate}
+ .chapter:before{content:"";position:absolute;z-index:-1;inset:-66% -42%;background:radial-gradient(ellipse,#041933cf,transparent 74%)}
+ .chapter .rule{display:none}
+ .scroll h2{font-size:32px}
+ #recipe-tabs{margin-bottom:14px}
+ #recipe-tabs button{padding:.4em 0 .73em}
+ #pill-effect{min-height:2.53em;margin:.7em 0}
+ #pill{width:50px}
+ #drink-pill{padding:.52em .84em}
+ #ingredients{margin-top:8px}
+ #apothecary-status{min-height:3.23em;font-size:.87em}
+ .scroll-links{margin-top:7px}
+ .botanic{padding:.53em .37em;gap:.41em}
+ .botanic svg{width:2em}
+ #botanicals{gap:5px;margin:.85em 0}
+ #storm-scroll h2{font-size:38px}
+ #trial-req,#storm-aftermath{padding-top:.77em;margin:.88em 0}
+ #trial-record,#storm-verse{margin:.49em 0 1.05em}
+ .scroll-guide{gap:.74em}
+ .scroll-guide li{gap:.78em;line-height:1.6}
+ #stages{margin:1.5em 0 1.73em}
+ #firing-line{margin:1em 0}
+}
+@media(max-width:720px) and (min-height:530px),(max-aspect-ratio:9/10){
+ #hero #encounters{top:calc(100% + clamp(9px,1.8vh,25px))}
+ #hero #encounters button{font-size:clamp(13px,3.61vw,18px);letter-spacing:.04em;gap:.21em}
+ #hero #encounters svg{width:1.82em;height:1.82em}
+ .entered #dao-tools{top:max(calc(env(safe-area-inset-top) + 58px),calc(3vh + 48px));left:var(--edge);gap:15px;font-size:16px}
+ .entered #dao-tools button{gap:4px;min-height:48px}
+ .entered #dao-tools svg{width:1.78em;height:1.78em}
+ .entered:not(.walking) #dao-tools{top:max(calc(env(safe-area-inset-top) + 109px),calc(3vh + 99px));font-size:15px}
+ .entered #dao-tools kbd,#pick-herb kbd{display:none}
+ #elixir-clock{font-size:13px}
+ #pick-herb{min-height:40px;font-size:14px;padding:0 10px;gap:6px}
+ #herb-guide{top:max(calc(env(safe-area-inset-top) + 117px),17vh);font-size:14px}
+ #trial-name{font-size:21px}
+ .trial-title{flex-direction:column;gap:10px;align-items:flex-start}
+ #hearts i{width:13px;height:13px}
+ #bolts i{width:22px}
+ #omen{font-size:29px}
+ #timing{font-size:15px}
+ #storm-tip{max-width:91vw;width:max-content;bottom:calc(6vh + 122px);font-size:15px;letter-spacing:.045em}
+ #sky-helm{gap:14px}
+ #sky-helm button{width:64px;height:64px}
+ #sky-helm svg{width:23px;height:23px}
+ #cast{width:93px}
+ #storm-pause{width:40px;height:40px}
+}
+@media(max-width:370px){
+ .entered.walking #dao-tools,#walk-actions{gap:9px}
+ .entered.walking #dao-tools button,#walk-actions button{font-size:14px;letter-spacing:.06em}
+ .botanic svg{width:1.68em}
+ #pill-count{font-size:.76em}
+ .scroll-page{padding-inline:13px;font-size:14px}
+ .scroll h2{font-size:28px}
+ .scroll-guide li{gap:.56em}
+ #trial-name{font-size:17px}
+ .strike-track{font-size:15px}
+ #bolts i{width:17px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #hero #encounters{top:calc(100% + 7px)}
+ #hero #encounters button{font-size:13px;min-height:42px;gap:2px}
+ #hero #encounters svg{width:1.56em;height:1.56em}
+ .entered #dao-tools{top:14vh;gap:12px;font-size:14px}
+ .entered #dao-tools button{min-height:36px}
+ .entered #dao-tools kbd,.entered #pick-herb kbd,#elixir-clock{display:none}
+ .swording #dao-tools{top:35%;flex-direction:column;align-items:flex-start;gap:3px}
+ #pick-herb{min-height:35px;font-size:13px;padding:0 9px}
+ #herb-guide{top:14px;font-size:13px}
+ .scroll-page{font-size:14px;align-self:start;padding:15px 20px}
+ dialog.scroll[open]{grid-template-columns:43% 57%}
+ .scroll .chapter,#storm-scroll .chapter{margin-bottom:9px}
+ .close-scroll{top:8px;right:8px;width:30px;height:30px}
+ #pill-effect{min-height:0;margin:.59em 0}
+ #pill{width:43px}
+ .scroll h2,#storm-scroll h2{font-size:28px}
+ .scroll .cut{height:39px}
+ #recipe-tabs{margin-bottom:8px}
+ #recipe-tabs button{padding:.24em 0 .56em}
+ .botanic{padding:.33em .28em;gap:.32em}
+ .botanic svg{width:1.76em}
+ #ingredients{margin-top:6px}
+ #apothecary-status{min-height:2.65em}
+ #stages{margin:1em 0}
+ .scroll-links{margin-top:2px}
+ .scroll-guide{gap:.56em}
+ .scroll-guide li{line-height:1.5}
+ #trial-req,#storm-aftermath,#trial-record,#storm-verse{margin:.58em 0;min-height:0}
+ #storm-cue{top:19%}
+ #omen{font-size:24px}
+ #timing{font-size:13px}
+ #trial-name{font-size:21px}
+ #hearts i{width:13px;height:13px}
+ #sky-helm{gap:9px}
+ #sky-helm button{width:53px;height:53px}
+ #sky-helm kbd,#cast small{display:none}
+ #cast{width:79px;font-size:21px}
+ #storm-tip{max-width:50vw;font-size:14px}
+ #storm-break{padding:22px}
+}
+@media(pointer:coarse){
+ #dao-tools kbd,#pick-herb kbd,#sky-helm kbd,#cast small{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fired #embers{display:none}}
+@media(max-width:450px){
+ #journal{padding:22px 20px}
+ #journal p{font-size:15px;line-height:1.58;margin:10px 0}
+ #journal h3{margin:13px 0 8px}
+ #journal #practice-now,#journal #way-record{font-size:15px;letter-spacing:.02em}
+ #journal small{font-size:13px}
+ #journal #save-note{display:block}
+}

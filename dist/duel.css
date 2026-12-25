@@ -1,0 +1,128 @@
+/* 一篆、一柄剑。 Let the silk and sky show through the centre of the view. */
+.asking-sword #interface,.asking-sword #restore-ui,.asking-sword #toast,.using-blade #cast-sword,
+.clean #blade-field,.racing #blade-field,.seated #blade-field,.trialling #blade-field,
+body:not(.cultivating) #blade-field{display:none!important}
+#blade-field{position:fixed;z-index:3;inset:0;pointer-events:none;color:var(--paper);--amber:#fce8bd;
+ font-size:clamp(15px,1.06vw,20px);font-family:var(--serif);letter-spacing:.08em;line-height:1.4;
+ text-shadow:0 1px 4px #041126,0 0 8px #00182d,0 0 14px #031629}
+#blade-field button{pointer-events:auto;text-shadow:inherit;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#blade-field button.held,#blade-field button:active{color:white;background-color:#327776d9}
+.duel-sky{position:absolute;inset:0;background:linear-gradient(0deg,#041629b8,transparent 23%,transparent 74%,#03162fa1)}
+.duel-court,.duel-movement{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.duel-court{top:max(3.2vh,14px,env(safe-area-inset-top));width:min(53vw,43em);isolation:isolate}
+.duel-court:before,.duel-hearts:before,.blade-skill:before{content:"";position:absolute;inset:-20% -40%;
+ background:radial-gradient(ellipse,#03152bd1 5%,#03193165 40%,transparent 68%);z-index:-1}
+.duel-title{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:1em;color:#d1ebe9}
+.duel-title span{text-align:left}.duel-title time{text-align:right;font:1.06em Georgia,var(--serif);font-variant-numeric:tabular-nums}
+.duel-title strong{font:normal clamp(24px,2.2vw,42px) Brush,var(--serif);color:var(--amber);letter-spacing:.19em}
+.duel-health,.duel-qi,.blade-meter b{position:relative;background:#041a2db5;box-shadow:0 0 0 1px #f2d1946e}
+.duel-health{height:6px;margin:.54em 0 .85em}
+.duel-health:before{content:"";position:absolute;inset:-2px 0;z-index:1;
+ background:linear-gradient(90deg,transparent 31.82%,#152d3d 31.82% 32.18%,transparent 32.18% 66.82%,#152d3d 66.82% 67.18%,transparent 67.18%)}
+.duel-health i,.duel-qi i,.blade-meter i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#c69963,#fff4ce);transform-origin:left center}
+.duel-health i{background:linear-gradient(90deg,var(--soul),#ffffe3);box-shadow:0 0 12px var(--soul)}
+.duel-health.armored i{background:linear-gradient(90deg,#cf923d,#ffda8f);box-shadow:0 0 12px #ffa609}
+.duel-court p{font-size:1.08em;color:#cbefed;letter-spacing:.14em;line-height:1.6}
+.duel-court p.warn{color:#ffcea4}.duel-court p.now{color:#fff0ad;text-shadow:0 1px 6px #692d17,0 0 7px #57210d}
+.duel-pause{position:absolute;right:var(--edge);top:max(4vh,13px,env(safe-area-inset-top));width:42px;height:42px;
+ border-radius:50%;border:1px solid #ffebb39e;color:#ffe9cb;background:#07263c94}
+.duel-pause svg{width:29px;height:29px}
+.duel-hearts{position:absolute;left:var(--edge);bottom:max(6vh,24px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6em 1.12em;isolation:isolate}
+.duel-hearts [data-ui=lamps]{display:flex;gap:.61em}
+.duel-hearts [data-ui=lamps] i{width:.73em;height:.73em;display:block;transform:rotate(45deg);border:1px solid #fff0c8;
+ border-radius:0 51% 51% 51%;background:#ffdd8a;box-shadow:0 0 11px #ffab529e;transition:background-color .35s,opacity .35s}
+.duel-hearts [data-ui=lamps] i.dim{background:transparent;opacity:.44;box-shadow:none}
+.duel-hearts [data-ui=ward]{color:#d7fffc}
+.duel-qi{grid-column:span 2;height:3px}.duel-qi i{background:linear-gradient(90deg,#46bcb4,#b9ffed)}
+.duel-movement{bottom:max(4.8vh,20px);color:#c6e9e9;font-size:.97em}
+.duel-step{display:none}
+.blade-skill{position:absolute;right:var(--edge);bottom:max(14.3vh,107px);isolation:isolate;white-space:nowrap;line-height:1}
+.blade-skill:before{inset:-60% -50%}
+.blade-skill [data-ui=effect]{position:absolute;right:0;bottom:calc(100% + .95em);color:var(--amber);font-size:1em;letter-spacing:.12em}
+.blade-meter{display:flex;gap:.61em;align-items:center;justify-content:space-between;color:var(--amber);font-size:.92em;margin-bottom:.63em}
+.blade-meter b{height:3px;flex:1}
+.blade-row{display:flex;align-items:center;gap:clamp(7px,.9vw,17px)}
+.blade-row button{position:relative;display:grid;gap:.25em;justify-items:center;align-content:center;height:3.64em;width:3.64em;
+ border-radius:50%;border:1px solid #b9dfce91;box-shadow:inset 0 0 0 3px #0a243ea1,inset 0 0 0 4px #9ab3ac56;
+ background:radial-gradient(ellipse at 27% 11%,#245764d9,#041427df);color:#e7fff9;letter-spacing:.04em}
+.blade-row button.cool{color:#b2cacecf;border-color:#94c9cc4d}
+.blade-row button.ready{border-color:#ffedc2;color:#fff0c5;
+ background:radial-gradient(ellipse at 18% 0,#936943f5,#2a343ddb 69%);box-shadow:0 0 16px #fed28f8c,inset 0 0 0 3px #82624922}
+.blade-row svg{height:1.36em;width:1.36em}
+.blade-row span{font-size:.87em}
+.blade-row kbd{display:block;position:absolute;right:-.18em;top:-.34em;min-width:1.48em;font:normal .85em Georgia,var(--serif);
+ color:#fff1c3;background:#091d30db;border:1px solid var(--silk);border-radius:4px;padding:.06em .16em}
+.asking-sword .blade-skill{bottom:max(4.7vh,17px,env(safe-area-inset-bottom));font-size:1.08em}
+#duel-sheet{width:min(92vw,31em);max-height:90dvh;overflow:auto;letter-spacing:.09em;text-align:center;color:var(--paper);
+ background:radial-gradient(ellipse at 28% 0,#2a5267b8,transparent 62%),#081e30f5;border:1px solid #ffddad94;
+ box-shadow:0 18px 56px #0112249c,inset 0 0 0 5px #0d2933,inset 0 0 0 6px #efd2a168;font-size:clamp(16px,1.18vw,21px);
+ padding:clamp(26px,3.1vw,54px);text-wrap:pretty}
+#duel-sheet::backdrop{background:#03122291;backdrop-filter:blur(4px)}
+#duel-sheet h2{color:#ffe7b2;margin:.36em 0;font:normal 2.15em Brush,var(--serif);letter-spacing:.15em}
+#duel-sheet small{font-size:.95em;letter-spacing:.21em;color:#b4f0e9}
+.duel-score{font-size:.92em;line-height:1.7;color:#eedfc6}
+.duel-payout{border-block:1px solid var(--silk);margin:1.31em 0;padding:1em 0;line-height:1.83;color:#c6e5e6}
+.duel-payout p+p{margin-top:.35em}
+.duel-actions{display:flex;flex-wrap:wrap;gap:.8em;justify-content:center}
+.duel-actions button{min-height:43px;min-width:7.4em;letter-spacing:.1em;border:1px solid var(--silk);color:#fff2ca;padding:.56em .88em}
+.duel-actions button[data-ui=next],.duel-actions button[data-ui=again]{background:linear-gradient(135deg,#347675a6,#18374c);border-color:#b6e6d0b5}
+@media(max-width:1160px){
+ .duel-movement{bottom:2.2vh;font-size:14px}
+ .asking-sword .blade-skill,.duel-hearts{bottom:max(8vh,50px)}
+}
+@media(max-width:820px),(pointer:coarse){
+ .duel-movement,.blade-row kbd{display:none}
+ .duel-hearts{bottom:auto;left:50%;transform:translateX(-50%);top:calc(max(3.2vh,14px,env(safe-area-inset-top)) + 84px);font-size:14px}
+ .duel-court{width:min(72vw,530px);font-size:14px}
+ .duel-pause{right:2vw;width:36px;height:36px}
+ .duel-step{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;left:3vw;bottom:max(4vh,18px,env(safe-area-inset-bottom));gap:2px}
+ .duel-step button{width:clamp(40px,8vw,57px);aspect-ratio:1;border-radius:50%;color:#ffebba;letter-spacing:0;border:1px solid var(--line);background:#041a2c98}
+ .duel-step button[data-leap=e]{grid-area:1/2}.duel-step button[data-leap=a]{grid-area:2/1}
+ .duel-step button[data-leap=shift]{grid-area:2/2}.duel-step button[data-leap=d]{grid-area:2/3}
+ .duel-step button[data-leap=q]{grid-area:3/2}
+ .asking-sword .blade-skill{bottom:max(5vh,19px,env(safe-area-inset-bottom));right:3vw;font-size:15px}
+ .blade-skill{font-size:14px}
+}
+@media(max-width:560px),(max-aspect-ratio:9/10){
+ .duel-court{width:75vw}.duel-title strong{font-size:22px;letter-spacing:.1em}
+ .duel-title{gap:.45em;font-size:13px}.duel-court p{font-size:14px;letter-spacing:.045em}
+ .duel-hearts{top:calc(max(3.2vh,14px,env(safe-area-inset-top)) + 79px)}
+ .duel-pause{height:32px;width:32px}
+ .blade-skill{bottom:max(31vh,242px);font-size:13px;right:var(--edge)}
+ .blade-row button{width:3.43em;height:3.43em}
+ .asking-sword .blade-skill{font-size:14px}
+ .asking-sword .blade-row{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:6px}
+ .asking-sword .blade-meter{min-width:8.5em;gap:5px}
+ .asking-sword .blade-row button{width:clamp(44px,13.5vw,62px);height:auto;aspect-ratio:1}
+ .blade-skill [data-ui=effect]{font-size:13px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .duel-court{top:8px;font-size:13px}.duel-title strong{font-size:19px}.duel-health{height:4px;margin:5px 0}
+ .duel-hearts{left:2.5vw;top:15px;bottom:auto;transform:none;font-size:12px;gap:6px;display:flex;align-items:start;flex-direction:column}
+ .duel-qi{width:100%}.duel-movement{display:none}
+ .duel-court{width:min(52vw,480px)}.duel-pause{top:7px}
+ .duel-step{bottom:8px}.duel-step button{width:42px}
+ .blade-skill{font-size:13px;right:18vw;bottom:23vh}
+ .asking-sword .blade-skill{font-size:13px;bottom:9px;right:3vw}
+ .blade-row button{width:3.24em;height:3.24em}.blade-row{gap:5px}
+ .blade-meter{margin-bottom:6px}.blade-skill [data-ui=effect]{bottom:calc(100% + 7px)}
+}
+@media(pointer:coarse) and (min-width:560px) and (min-height:560px){
+ body:not(.asking-sword) .blade-skill{right:calc(var(--edge) + 119px)}
+}
+/* Narrow desktop windows still have a keyboard. Leave the touch pad to
+   touch devices and keep the shortcuts legible in a small game window. */
+@media(pointer:fine) and (max-width:820px){
+ .duel-step{display:none}
+ .blade-row kbd{display:block}
+ .duel-movement{display:block;bottom:3.7vh;left:var(--edge);transform:none;
+   width:47vw;white-space:normal;text-align:left;font-size:13px;line-height:1.63;text-wrap:balance;word-break:keep-all}
+ .blade-row{gap:8px}
+}
+@media(pointer:fine) and (max-width:560px){
+ .duel-movement{width:39vw;line-height:1.8}
+}
+@media(pointer:fine) and (min-width:1161px) and (max-width:1360px){
+ .duel-movement{font-size:14px}
+}
+

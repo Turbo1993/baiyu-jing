@@ -1,0 +1,69 @@
+#hero .choices{gap:clamp(9px,.9vw,22px)}
+#hero button.cut{width:clamp(130px,11vw,236px);gap:.37em;letter-spacing:.07em}
+#hero #encounters #draw-sword,.swording #encounters,.entered.swording #journey-info,#sword-touch{display:none}
+#sword-flight{--lift:max(17vh,116px);text-shadow:0 1px 6px #051a32}
+#course,#sword-actions{position:absolute;isolation:isolate}
+#course{bottom:var(--lift);left:var(--edge);letter-spacing:.1em}
+#course:before,#sword-actions button:before{content:'';position:absolute;z-index:-1;inset:-90% -34% -80% -46%;background:radial-gradient(ellipse,#021734cc 8%,#02173088 36%,transparent 70%)}
+#course div{display:flex;gap:.6em;align-items:center;color:#fff2ca;font-size:clamp(18px,1.42vw,26px)}
+#course small{font:italic .85em Georgia,var(--serif);letter-spacing:.06em;color:#ecfffc}
+#helm-hint{margin:9px 0 0;font-size:clamp(14px,1vw,19px);letter-spacing:.06em}
+#sword-actions{right:var(--edge);top:45%;transform:translateY(-50%);display:flex;flex-direction:column;gap:clamp(8px,2vh,30px)}
+#sword-actions button{isolation:isolate;position:relative;font-size:clamp(16px,1.17vw,23px);height:3em;gap:.65em;text-shadow:inherit}
+#sword-actions button:before{display:none}
+#sword-actions:before{content:'';position:absolute;inset:-32% -150% -32% -110%;z-index:-1;background:radial-gradient(ellipse,#01162ba8,transparent 70%)}
+#sword-actions button{text-shadow:0 1px 4px #01203e,0 0 8px #03172f}
+#sword-actions svg{filter:drop-shadow(0 1px 4px #09243c)}
+#sword-actions svg,#course svg{width:1.6em;height:1.6em;color:#ffe0aa}
+#sword-actions button[aria-pressed=true]{color:#ffe3a8;filter:drop-shadow(0 0 5px #ffc0679a)}
+#sword-actions button:hover svg{transform:translateY(-2px)}
+#sword-touch button{background:#06213991;border:1px solid #fbffe485;touch-action:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+#sword-touch button:active{transform:none;background:#205261c9}
+#helm{position:absolute;bottom:var(--lift);left:var(--edge);width:105px;height:105px}
+#helm:before{content:'';position:absolute;inset:10%;border:1px dotted #fff8;border-radius:50%}
+#helm i{width:40%;height:40%;border-radius:50%;background:radial-gradient(#f1fffbb8,#bae7e980);border:1px solid #ffebb7b0;box-shadow:0 0 13px #c8f9ffa3}
+#sword-touch div{position:absolute;right:var(--edge);bottom:var(--lift);display:grid;grid-template-columns:repeat(2,50px);gap:5px;align-items:center}
+#sword-touch [data-thrust]{width:50px;height:50px}
+[data-thrust=shift]{grid-row:1/3;grid-column:2;font-size:14px;color:#ffe6ae}
+@media(max-width:720px) and (min-height:530px),(max-aspect-ratio:9/10){
+  #hero .choices{gap:1.5vw}
+  #hero button.cut{width:min(28.8vw,168px);font-size:clamp(13px,3.5vw,20px);gap:.3em;letter-spacing:.04em}
+  #hero .cut svg{width:1.18em}
+  .entered #encounters button{font-size:clamp(13px,3.45vw,18px)}
+  #sword-flight{--lift:max(21vh,152px)}
+  #sword-actions{top:max(calc(env(safe-area-inset-top) + 58px),calc(3vh + 48px));left:var(--edge);transform:none;justify-content:space-around;flex-direction:row;gap:0}
+  #sword-actions button{font-size:clamp(14px,3.65vw,20px);gap:.33em}
+  #sword-actions:before{inset:-60% -45%}
+  #course div{font-size:16px}
+  #helm-hint{font-size:13px}
+}
+@media(pointer:coarse){
+  #sword-touch{display:block}
+  #helm-hint{display:none}
+  #course{bottom:calc(var(--lift) + 114px)}
+}
+@media(pointer:coarse) and (min-aspect-ratio:10/9) and (min-height:561px){
+  #sword-actions{top:37%;gap:clamp(3px,.8vh,12px)}
+  #sword-actions button{height:min(3em,7vh)}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #hero button.cut{width:min(24vw,128px)}
+  .entered #encounters button{height:38px;min-height:38px}
+  #sword-flight{--lift:21vh}
+  #helm-hint{display:none}
+  #sword-actions{top:15vh;transform:none;gap:2vw;flex-direction:row}
+  #sword-actions button{font-size:14px;gap:.25em}
+  #course div{font-size:14px}
+  #helm{width:88px;height:88px}
+  #sword-touch [data-thrust]{width:44px;height:44px}
+  #sword-touch div{grid-template-columns:repeat(2,44px)}
+}
+@media(max-width:344px){#hero .cut svg{display:none}}
+@media(max-width:420px) and (orientation:portrait){
+  #sword-actions{left:4vw;right:4vw}
+  #sword-actions button{font-size:clamp(12px,3.45vw,14px);letter-spacing:.05em}
+}
+@media(max-height:460px) and (orientation:landscape){
+  #sword-actions{top:17vh}
+  #sword-actions button{font-size:13px;height:36px}
+}

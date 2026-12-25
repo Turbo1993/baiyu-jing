@@ -1,0 +1,23 @@
+#quality[aria-expanded=true]{color:var(--gold);background:#163650;border-color:var(--gold)}
+#quality-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(327px,90vw);background:linear-gradient(142deg,#102e43f7,#051c33f5);color:#f0f9f9;border:1px solid #efdbad66;border-radius:12px;box-shadow:0 10px 45px #03183261;padding:17px 18px;pointer-events:auto;text-shadow:none}
+#quality-menu div,#quality-menu nav{display:flex;align-items:center;justify-content:space-between}
+#quality-menu strong{font-weight:400;color:var(--gold);letter-spacing:.18em;font-size:18px}
+#quality-menu span{font-size:14px;color:#cdfbf2}
+#quality-menu nav{margin:14px 0 10px;gap:3px;border-radius:8px;background:#00122377;padding:3px}
+#quality-menu button{flex:1;min-height:37px;font-size:15px;letter-spacing:.08em;border-radius:6px}
+#quality-menu button[aria-pressed=true]{background:linear-gradient(132deg,#bce1db,#f1f8ea);color:#133540}
+#quality-menu p,#quality-menu small{display:block;line-height:1.5;letter-spacing:.03em;font-size:13px}
+#quality-note{color:#f9edcb}
+#render-pixels{margin-top:11px;padding-top:10px;border-top:1px solid #f8ecd324}
+#render-device{margin-top:4px;color:#abc4cf;overflow-wrap:anywhere}
+@media(max-width:420px) and (orientation:portrait){
+  .entered .tools{gap:4px}
+  .entered .tools>button{width:30px;height:30px}
+  .entered .tools .time button{font-size:13px;padding:5px 7px}
+}
+@media(max-width:355px){
+  .entered .tools>button{width:28px;height:28px}
+  .entered .tools .time button{padding:5px}
+  .entered .tools svg{width:18px}
+}
+@media(max-height:390px){#quality-menu{max-height:72vh;overflow:auto}}

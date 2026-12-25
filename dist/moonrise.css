@@ -1,0 +1,180 @@
+/* 月下瑶光 · 近身交互、五城情谊与照影 */
+body #toast{
+  top:max(76px,9.5vh);bottom:auto;max-width:min(88vw,40em);
+  white-space:normal;background:linear-gradient(99deg,#031d31db,#11384aeb,#031d31db);
+  border-block:1px solid #e8d59c73;line-height:1.55;text-align:center;z-index:15;
+  letter-spacing:.05em;box-shadow:0 4px 24px #06142a30
+}
+#wind-message{pointer-events:none}
+body.priority-site #pick-herb,body.seated #pick-herb,#race-hud[hidden],
+body.sealed-duel #interface,body.sealed-duel #restore-ui,
+#city-omen[hidden],#quest-strip.folded #city-omen{display:none!important}
+#city-omen{display:flex;align-items:flex-start;flex-direction:column;gap:.14em;padding:.34em .74em;
+  text-align:left;align-self:flex-start;min-height:39px;color:#ffe6b7;
+  background:linear-gradient(90deg,#07344bba,#12374f80,transparent);
+  border-left:1px solid #ffd587;line-height:1.42}
+#city-omen span{letter-spacing:.12em}
+#city-omen small{font-size:.83em;color:#d2f5eb;white-space:normal}
+#city-omen:hover,#city-omen:focus-visible{background-color:#18505a85}
+#race-rings i[data-line]{position:relative}
+#race-rings i[data-line]:after{content:'';position:absolute;right:0;top:-4px;width:2px;height:12px;background:#ffe6a8;box-shadow:0 0 4px #372009}
+#race-grade{position:absolute;left:50%;top:calc(max(3.6vh,18px) + 6em);display:flex;gap:1.8em;
+  justify-content:center;align-items:center;transform:translateX(-50%);color:#e2e6e7;font-size:.92em;
+  padding:.28em 1.15em;line-height:1.4;white-space:nowrap;letter-spacing:.075em;
+  background:linear-gradient(90deg,transparent,#061730ab 18%,#061730ab 82%,transparent)}
+#race-grade .reached{color:#ffe295}
+#race-grade .reached:first-child{color:#9affdd}
+#journal.immortal.observing .stage-hint{display:none}
+#journal.immortal.observing .mirror-guide{
+  position:relative;display:block;z-index:4;bottom:0;margin:0 auto max(1.25em,env(safe-area-inset-bottom));
+  padding:.64em 1.55em;max-width:94%;border-radius:99px;font-size:clamp(13px,1.15vw,17px);
+  font-family:var(--serif);line-height:1.45;text-align:center;letter-spacing:.05em;
+  color:#ebfff7;background:#072a3be6;box-shadow:0 4px 22px #00152554;
+  border:1px solid #e6dab36b;cursor:pointer
+}
+#journal.observing .pose-tools{margin-block:6px 12px}
+#journal.observing .portrait-name{cursor:pointer}
+#journal .pages button{padding-inline:clamp(.45em,.88vw,.84em);letter-spacing:.08em;white-space:nowrap}
+#journal .pages button.chosen{background:linear-gradient(0deg,#d0f8ec10,transparent)}
+#journal .speaker-words .paper-actions,.offer,.vow,.bond-line{display:flex;flex-wrap:wrap;align-items:center;gap:.6em}
+#journal .speaker-words .paper-actions{margin-top:1em}
+#journal .speaker-words .paper-actions button,#journal .offer button{padding-inline:.8em;min-height:39px;font-size:.95em}
+.bond-line{margin-block:.7em 1em;color:var(--rice);letter-spacing:.15em}
+.bond-line small{font-family:Georgia,var(--serif);font-size:.94em;letter-spacing:.02em;color:var(--mint)}
+.bond-gauge{position:relative;height:4px;flex:1;min-width:80px;background:#c5e5ee26}
+.bond-gauge i{display:block;height:100%;background:linear-gradient(90deg,#459e9d,#b5ffed 65%,#ffd695);box-shadow:0 0 9px #96fff950}
+.bond-gauge:after,.bond-gauge:before{position:absolute;content:'';left:40%;width:6px;height:6px;
+  background:#c29f67;border:1px solid #f5e7c6;top:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.bond-gauge:after{left:80%}
+.vow{justify-content:space-between;padding-block:.64em;border-block:1px solid var(--vane)}
+#journal .vow p{margin:0;flex:1;min-width:min(11em,65%);color:var(--mint)}
+#journal .bond-story{line-height:1.83;text-align:justify}
+#journal .bond-story strong{color:var(--rice);font-weight:400}
+#journal .offer{margin-block:1em}
+#journal .offer button{background:#d0d7b50a}
+#journal .tide-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em}
+.tide-book article{border-top:1px solid var(--silk);padding-block:1em .4em}
+#journal .tide-book article:last-child:nth-child(odd){grid-column:1/-1}
+#journal .tide-book p{line-height:1.87}
+#journal .tide-book h3{font-size:1.12em}
+#journal .book-foot [data-notice]{white-space:normal;line-height:1.45;text-align:right}
+@media(max-width:935px){
+ #journal .pages button{padding-inline:.39em;font-size:.92em}
+ #journal .pages svg{width:1.2em}
+ #journal .book-header{gap:.24em}
+ #journal .book-header h2{font-size:1.24em}
+}
+@media(max-width:780px){
+ #journal .book-header h2{display:none}
+ #journal .pages{gap:0;justify-content:space-evenly;overflow-x:auto;min-width:0;scrollbar-width:none}
+ #journal .pages button{padding-inline:.42em;letter-spacing:.025em;font-size:clamp(12px,3vw,14px);flex-direction:column;gap:3px}
+ #journal .pages button svg{width:20px;height:20px}
+ #journal .tide-book{grid-template-columns:1fr}
+ #journal .speaker-words .paper-actions,#journal .offer{gap:7px}
+ #journal .speaker-words .paper-actions button,#journal .offer button{flex-grow:1;padding:.45em .6em}
+ .bond-line{clear:both;padding-top:.55em;gap:7px}
+ #journal .vow p{font-size:.94em}
+ #journal.immortal.observing .mirror-guide{font-size:clamp(12px,3vw,14px);letter-spacing:0;padding:.65em .9em}
+ #journal.observing .pose-tools{margin-bottom:.55em}
+ #journal .book-foot [data-notice]{max-width:64%}
+ #city-omen{font-size:13px;padding-inline:.5em}
+}
+@media(max-width:460px){
+ #journal .pages button{padding-inline:.25em}
+ #journal .book-header{padding-left:5px}
+ #race-grade{gap:1.1em}
+ #wind-message.show{top:24%;width:90vw;white-space:normal}
+ body #toast{font-size:13px;padding:9px 12px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #race-grade{top:82px;font-size:12px}#race-rings{top:49px}
+ #journal.immortal.observing .mirror-guide{font-size:12px;padding:.25em .84em;margin-bottom:7px}
+ #journal.observing .pose-tools{margin-block:2px 6px}
+ #city-omen{display:block;max-width:100%;font-size:12px}#city-omen small{display:block}
+}
+/* Leave a separate touch target for the nearest interaction. The prompt,
+   sword intent and action keys used to share a row on small viewports. */
+body #toast{width:max-content}
+#quest-strip .ask-tools{white-space:nowrap}
+@media (orientation:portrait) and (max-width:780px), (max-aspect-ratio:4/5) and (max-width:950px) {
+ body{--skill-floor:calc(max(21vh,152px) + 67px);--dao-top:max(calc(env(safe-area-inset-top) + 58px),calc(3vh + 48px))}
+ .entered.swording #sword-actions button{height:44px}
+ .entered.swording #dao-tools{top:calc(var(--dao-top) + 48px)}
+ .walking #quest-strip{top:calc(var(--dao-top) + 53px)}
+ .swording #quest-strip{top:calc(var(--dao-top) + 101px)}
+ #talk span{text-wrap:balance}
+ body.using-blade:not(.asking-sword) .blade-skill{bottom:var(--skill-floor);right:var(--edge)}
+ body.using-blade #talk,body.using-blade.walking #pick-herb{
+   left:auto!important;right:var(--edge);top:auto!important;bottom:calc(var(--skill-floor) + 106px);
+   translate:none;transform:none;max-width:45vw;white-space:normal;text-align:left;
+   line-height:1.45;font-size:14px;letter-spacing:.05em;padding:.5em .66em;min-height:41px;gap:.4em}
+ .cultivating #wind-message.show{left:auto;right:var(--edge);top:max(16vh,130px);transform:none;
+   width:min(39vw,250px);font-size:13px;line-height:1.5;letter-spacing:.04em;text-wrap:balance;
+   background:#0b2943c4;border-block:1px solid #e9d19061;padding:6px 8px}
+ .swording.cultivating #wind-message.show{top:max(21vh,166px)}
+ #quest-strip #elixir-clock{font-size:12px}
+}
+@media (orientation:portrait) and (max-width:560px){
+ .cultivating #quest-strip{max-width:47vw;gap:4px}
+ #quest-strip .ask-tools{font-size:14px;letter-spacing:0;gap:6px}
+ #quest-strip #ask-fold{padding-left:7px}
+ #quest-strip #ask-entry,#quest-strip #city-omen{font-size:13px;letter-spacing:.015em;line-height:1.46;padding-inline:.54em}
+ #quest-strip #ask-hint{text-wrap:pretty}
+ #quest-strip #open-journey{gap:.32em}
+ #quest-strip #current-vein{overflow-wrap:anywhere}
+ #quest-strip #trace-path{font-size:12px;line-height:1.4}
+ #talk svg{flex:none}
+ #sword-flight #course div{font-size:14px;letter-spacing:.015em;gap:.4em;max-width:89vw}
+ .using-blade #helm-hint{max-width:68vw}
+}
+@media (orientation:portrait) and (max-height:708px) and (max-width:560px){
+ .using-blade #ask-hint,.using-blade #current-vein,.using-blade #city-omen small{display:none}
+ .using-blade #city-omen{min-height:28px;justify-content:center;padding-block:3px}
+ .using-blade #quest-strip{font-size:13px;gap:3px}
+ .using-blade #ask-entry{padding-block:2px}
+ .using-blade #ask-title,.using-blade #city-omen span{font-size:12px;letter-spacing:0}
+ body.using-blade #talk,body.using-blade.walking #pick-herb{min-height:37px;padding:5px 7px;font-size:13px;bottom:calc(var(--skill-floor) + 94px)}
+ .swording.cultivating #wind-message.show{top:calc(var(--dao-top) + 51px)}
+ .cultivating:not(.swording) #wind-message.show{top:calc(var(--dao-top) + 52px)}
+ .using-blade .blade-skill [data-ui=effect]{font-size:12px;bottom:calc(100% + 6px)}
+}
+@media (max-width:370px){.using-blade #talk svg{display:none}}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:780px) {
+ body{--skill-floor:calc(max(21vh,152px) + 125px)}
+ .using-blade #walker-info,.using-blade #course{bottom:calc(max(21vh,152px) - 13px)}
+ .using-blade #open-scroll>svg,.using-blade #walk-place,.using-blade #course svg{display:none}
+ .using-blade #realm-name{font-size:15px}
+ .using-blade #qi-count{display:inline;margin-left:10px;font-size:13px}
+ .using-blade #walk-touch button,.using-blade #sword-touch div,.using-blade #helm{bottom:calc(max(21vh,152px) + 12px)}
+}
+@media (max-height:660px) and (orientation:landscape) and (pointer:fine) {
+ body.using-blade:not(.asking-sword) .blade-skill{right:var(--edge);bottom:max(16vh,72px)}
+ body.using-blade #talk{left:50%;bottom:max(23vh,79px);font-size:14px;min-height:38px;gap:.42em;padding:.48em .66em;letter-spacing:.04em}
+ body.using-blade #talk kbd{font-size:13px}
+ .using-blade #wind-message.show{font-size:13px;line-height:1.4;max-width:31vw;white-space:normal;text-wrap:balance}
+}
+@media (max-width:710px) and (orientation:landscape), (max-height:560px) and (orientation:landscape) and (pointer:coarse){
+ body.using-blade #talk{left:48%;bottom:calc(22vh + 97px);font-size:13px;min-height:37px;padding:6px 10px;gap:5px}
+ body.using-blade #talk kbd{display:none}
+ .using-blade #city-omen small,.using-blade #ask-hint,.using-blade #current-vein{display:none}
+ .using-blade #city-omen{min-height:28px;justify-content:center}
+}
+@media (min-width:711px) and (max-width:920px) and (max-height:660px) and (orientation:landscape){
+ body.using-blade #talk{left:48%}
+}
+@media (orientation:landscape) and (min-height:531px) and (max-height:560px){
+ .entered.swording #dao-tools{top:14vh;flex-direction:row;gap:12px}
+ .swording #quest-strip{top:calc(14vh + 42px)}
+}
+@media (orientation:landscape) and (min-height:561px) and (max-height:695px) and (min-width:781px){
+ .swording #sword-actions{top:max(12.5vh,84px);transform:none;flex-direction:row;gap:1.4vw}
+ .swording #sword-actions button{font-size:14px;height:42px;gap:.32em}
+ body.using-blade.swording #talk{left:50%;bottom:34vh}
+}
+@media (max-height:560px) and (orientation:landscape) and (pointer:coarse){
+ .using-blade #course,.using-blade.walking:not(.seated) #walker-info{left:var(--edge);bottom:calc(21vh - 19px);top:auto}
+ .using-blade #open-scroll>svg,.using-blade #walk-place,.using-blade #course svg{display:none}
+ .using-blade #qi-count{display:inline;margin-left:10px}
+ .using-blade #realm-name{font-size:14px}
+}
+

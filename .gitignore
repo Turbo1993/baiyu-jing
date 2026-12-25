@@ -1,0 +1,23 @@
+node_modules/
+*.tar.gz
+screenshots/
+.DS_Store
+Thumbs.db
+
+# Browser saves, local debugging and machine-specific settings
+白玉京-*.json
+saves/
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+*.pem
+*.key
+
+# Blender backups and temporary bake data
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.pyc
+loom.json

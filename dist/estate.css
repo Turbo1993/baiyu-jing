@@ -1,0 +1,97 @@
+/* 太虚洞府 · same ink, gilt and brush as the other folios. */
+.estate{--line:linear-gradient(90deg,#f7da9b6e,#a6e9dd30 75%,transparent);padding-bottom:.4em}
+.estate-hero{position:relative;isolation:isolate;overflow:hidden;padding:.78em 1.24em .84em;
+  border-block:1px solid var(--silk);background:linear-gradient(116deg,#1b4350 7%,#32717a83 54%,#2f6470a6)}
+#journal .jade-hills{position:absolute;z-index:-1;inset:auto 0 0 auto;height:100%;width:61%;color:#eedca9;stroke-width:.94}
+#journal.immortal .estate-hero h3{font:2.05em/1.12 Brush,var(--serif);margin:.08em 0;color:#fff3d5;letter-spacing:.14em}
+#journal.immortal .estate-hero small{letter-spacing:.32em;color:#bceadf}
+#journal.immortal .estate-hero p{margin:0;color:#eff8ef;font-size:.93em;text-shadow:0 1px 3px #021628}
+.estate nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48em;border-bottom:1px solid var(--vane);margin:.6em 0 1.16em}
+#journal.immortal .estate nav button{padding:.45em;letter-spacing:.18em;color:#bbdcde;border-bottom:2px solid transparent}
+#journal.immortal .estate nav button.chosen{border-color:#f8dca8;color:#ffebc2;background:linear-gradient(transparent,#ecc27e0d)}
+.estate-halls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em var(--rim);margin-bottom:1.35em}
+.estate-halls>section{padding:.9em 1.06em 1em;background:var(--line) top/100% 1px no-repeat,linear-gradient(110deg,#6ec1bf12,transparent 93%)}
+.estate-name,.estate-reap,.estate-triad{display:flex;gap:1em;align-items:center}
+.estate-name>div,.estate-reap .sheet-head{flex:1}
+#journal .estate-name>svg{width:2.9em;height:2.9em;padding:.33em;color:#baeeea;stroke-width:1.7;
+  background:radial-gradient(#91e4d514,#bdded40b 65%,transparent 69%);border:1px solid #a6d9d364;border-radius:50%}
+.estate-name .engrave{display:flex;gap:.57em;margin:.55em 0 .24em .09em}
+.engrave i{width:.55em;height:.55em;transform:rotate(45deg);border:1px solid #c1e7de72}
+.engrave i.bright{background:#c9f4ee;border-color:#c1fdf6;box-shadow:0 0 7px #89e9d77d}
+#journal.immortal .estate .seal-btn{padding:.56em 1.12em;font-size:.96em}
+#journal.immortal .estate-halls p{font-size:.96em;line-height:1.54;margin:.81em 0 .32em}
+.estate-cost{display:flex;flex-wrap:wrap;gap:0 .95em;color:var(--mint);font-size:.92em;margin:.48em 0 .37em;line-height:1.5}
+.estate-cost .short{color:#fdbf97}
+#journal.immortal .estate-halls small{font-size:.91em;line-height:1.54}
+.estate-yard{border-block:1px solid var(--vane);padding:1em 0;margin-bottom:.8em}
+.estate-beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10.5em,100%),1fr));gap:.83em;margin:.86em 0 .68em}
+.estate-beds [data-plot]{display:grid;justify-items:start;gap:.53em;padding:.83em;background:linear-gradient(120deg,#66c9cc16,#75b6b007)}
+.estate-beds [data-plot]>div{height:3px;background:#d7e8ef2b;width:100%}
+.estate-beds i{display:block;width:100%;height:100%;background:var(--herb);transform-origin:left}
+#journal.immortal .estate-beds strong{color:var(--herb)}
+#journal.immortal .estate-beds button{padding:.18em .65em;min-height:31px;font-size:.88em}
+.estate-beds small{min-height:1.5em}
+.estate-section{margin-top:1.56em}
+#journal.immortal .estate-shop .scroll-line{padding:.8em 0}
+#journal.immortal .estate-shop .scroll-line button{line-height:1.52;flex-shrink:0}
+.estate-school{padding:.9em 1em;margin:1em 0;background:var(--line) top/100% 1px no-repeat,linear-gradient(105deg,#5b97970f,transparent)}
+.estate-school.tuned{box-shadow:inset 2px 0 #98ecdb;background-color:#80d0b810}
+.estate-triad{flex-wrap:wrap;gap:.5em 1.35em;margin-top:.6em;color:#b0cbce;font-size:.93em}
+.estate-triad span:before{content:"";display:inline-block;vertical-align:.12em;transform:rotate(45deg);margin:0 .54em 0 .1em;width:.41em;height:.41em;border:1px solid}
+.estate-triad .on{color:#a1f4de}
+.estate-triad .on:before{background:currentColor;box-shadow:0 0 6px #89ebd873}
+#journal.immortal .estate-school p{margin:.5em 0 0}
+#alchemy #recipe-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#alchemy #recipe-tabs button.unread:not([aria-pressed="true"]){color:#95b1be}
+#alchemy #recipe-tabs button.unread:before{background:transparent;box-shadow:none;border:1px solid var(--pearl)}
+#alchemy #thermometer i:after{content:"";position:absolute;inset:0 16%;background:#c1ffed45;
+  border-inline:1px solid #dcffeaac;box-shadow:inset 0 0 7px #a0fff055}
+#alchemy .pill-line>div:nth-child(2){min-width:0;flex:1}
+#alchemy #pill{flex-shrink:0}
+#alchemy #kiln-title{font-size:clamp(26px,2.5vw,40px);letter-spacing:.06em}
+#alchemy #pill-count{line-height:1.47}
+#alchemy #ingredients{grid-auto-columns:minmax(0,1fr)}
+#alchemy #ingredients .botanic{min-width:0}
+#alchemy #ingredients .botanic :is(strong,small){white-space:normal}
+#alchemy #ingredients.triple .botanic{flex-direction:column;align-items:flex-start;gap:.21em;padding:.4em .46em .57em}
+#alchemy #ingredients.triple .botanic:after,#alchemy #ingredients.triple em{display:none}
+#alchemy #ingredients.triple .botanic svg{width:1.68em;height:1.68em}
+#alchemy #ingredients.triple .botanic strong{font-size:.91em;letter-spacing:0}
+#alchemy #ingredients.triple .botanic small{font-size:.82em;letter-spacing:0}
+@media(max-width:930px){
+  #alchemy #recipe-tabs button{font-size:.92em;letter-spacing:.02em;gap:.24em}
+  #alchemy .pill-line{gap:.64em}
+  #alchemy #drink-pill{padding:.46em .55em}
+  #alchemy #ingredients .botanic:after{display:none}
+  #alchemy #ingredients.triple .botanic{padding:.42em .25em}
+}
+@media(max-width:780px){
+  .estate-hero{padding:.62em .9em .68em}
+  #journal .jade-hills{opacity:.68}
+  #journal.immortal .estate-hero h3{font-size:1.78em}
+  .estate-halls{grid-template-columns:1fr;gap:.72em}
+  .estate-halls>section{padding:.9em .68em}
+  .estate-name,.estate-reap{gap:.64em}
+  .estate-reap .sheet-head{display:block}
+  .estate-reap .sheet-head span{display:block;margin:.32em 0 0}
+  #journal.immortal .estate-beds{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em}
+  .estate-beds [data-plot]{padding:.63em}
+  #journal.immortal .estate-shop .scroll-line button{min-width:6.1em}
+  .estate-triad{display:grid}
+  .estate nav{gap:.2em}
+}
+@media(max-width:440px){
+  #journal .jade-hills{width:72%;opacity:.42}
+  #alchemy .scroll-page{padding-inline:16px}
+  #alchemy #recipe-tabs{gap:2px 4px}
+  #alchemy #recipe-tabs button{font-size:clamp(12px,3.4vw,15px)}
+  #alchemy #ingredients.triple .botanic{align-items:center;text-align:center}
+  #alchemy #ingredients.triple .botanic small{font-size:12px}
+  #alchemy #pill{width:37px}
+  #alchemy #kiln-title{font-size:clamp(21px,5.6vw,26px)}
+  #alchemy #drink-pill{white-space:normal;max-width:5.3em;flex-shrink:0;font-size:.9em}
+}
+@media(max-height:530px){
+  #alchemy #ingredients.triple .botanic svg{display:none}
+  #alchemy #recipe-tabs{margin-bottom:9px}
+}

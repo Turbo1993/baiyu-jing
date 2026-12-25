@@ -1,0 +1,71 @@
+/* A row of four small gold drawings on the scroll, a margin in the world. */
+#encounters{display:flex;align-items:center;justify-content:space-between;gap:6px;position:absolute;top:calc(100% + clamp(12px,2.45vh,38px));left:0;right:0}
+#encounters button{position:relative;isolation:isolate;gap:.38em;white-space:nowrap;font-size:clamp(16px,1.14vw,23px);min-height:44px;padding:0 .31em;letter-spacing:.1em;color:#fff9e4}
+#encounters button:before{content:"";position:absolute;z-index:-1;inset:-19% -32%;background:radial-gradient(ellipse,#0417299e 10%,transparent 72%)}
+#encounters svg{width:1.65em;height:1.65em;stroke-width:1.4;color:#ffdfaa;transition:transform .32s}
+#encounters button:hover svg,#encounters button:focus-visible svg{transform:translateY(-3px)}
+#encounters button[aria-pressed=true] svg{filter:drop-shadow(0 0 5px #ffdc99)}
+.entered #encounters{top:45%;right:var(--edge);left:auto;flex-direction:column;transform:translateY(-50%);gap:clamp(7px,1.9vh,34px);transition:opacity .6s}
+.entered #encounters button{color:#f4fffb;gap:.66em;padding:0 .22em;height:3em;text-shadow:0 1px 4px #001626,0 0 8px #031a36}
+.entered #encounters button:before{inset:-55% -78%;background:radial-gradient(ellipse,#01162bc9,transparent 70%)}
+.entered #encounters button[aria-pressed=true]{color:#ffe4ac}
+.entered #encounters button[aria-pressed=true]:after{content:'';position:absolute;right:-7px;height:4px;width:4px;border-radius:50%;background:#ffecad;box-shadow:0 0 8px 2px #ffc868aa}
+.touring.idle #encounters{opacity:.09}
+#scene.touchable:not(.dragging){cursor:pointer}
+#interface #touch-mark{position:fixed;transform:translateY(-50%);height:41px;padding:0 12px;color:#fff0c4;border:1px solid #ffeac880;border-radius:24px;background:linear-gradient(105deg,#061c32cc,#0a253c9e);backdrop-filter:blur(6px);font-size:16px;text-shadow:0 1px 5px #091725}
+#touch-mark{top:var(--touch-y)}
+#touch-mark:before{content:'';width:6px;height:6px;position:absolute;left:-15px;border-radius:50%;background:#fffbe1;box-shadow:0 0 3px 2px #ffc870,0 0 11px 4px #ffdf99;animation:breath 2.5s ease-in-out infinite alternate}
+#touch-mark kbd{font:13px/1.2 Georgia,serif;border:1px solid #ffdf9a88;border-radius:4px;padding:0 4px}
+#touch-mark:after{content:"";position:absolute;left:-12px;width:12px;height:1px;background:#ffe4a593}
+@keyframes breath{to{opacity:.65;box-shadow:0 0 2px #ffc870,0 0 11px 1px #ffdf99}}
+#mixer{position:absolute;right:0;top:calc(100% + 12px);padding:7px 16px;background:#061d35ed;border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 36px #04122a40;pointer-events:auto}
+#mixer button{display:flex;align-items:center;justify-content:space-between;font-size:15px;width:142px;height:43px;gap:20px}
+#mixer button:after{content:'';width:33px;height:19px;border-radius:12px;background:radial-gradient(circle at 9px,#eee 6px,transparent 7px),#526274}
+#mixer button[aria-pressed=true]:after{background:radial-gradient(circle at 24px,#fff 6px,transparent 7px),#509f90}
+#sound[aria-expanded=true]{background:#215061;border-color:var(--paper)}
+#sound.muted:after{content:'';position:absolute;width:23px;height:1px;transform:rotate(45deg);background:#ffdfaa}
+@media(max-height:610px){
+  #encounters{top:calc(100% + 6px)}#encounters button{font-size:14px;min-height:38px}
+}
+@media(max-width:720px) and (min-height:530px),(max-aspect-ratio:9/10){
+  #encounters{top:calc(100% + 1.5vh);gap:0}
+  #encounters button{font-size:clamp(14px,3.7vw,19px);gap:.26em;padding:0}
+  .entered #encounters{top:max(calc(env(safe-area-inset-top) + 57px),calc(3vh + 48px));right:5.5vw;left:5.5vw;transform:none;gap:0;flex-direction:row;justify-content:space-around}
+  .entered #encounters button{gap:.3em}
+  .entered #encounters button:before{inset:-32% -45%}
+  .entered #encounters button[aria-pressed=true]:after{right:49%;bottom:0}
+  #toast{top:21%}
+  #touch-mark kbd{display:none}
+}
+@media(pointer:coarse){#touch-mark kbd{display:none}}
+@media(pointer:coarse) and (orientation:portrait){
+  .flying #touch-mark{max-block-size:38px;top:clamp(150px,var(--touch-y),calc(76vh - 122px))}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .entered #encounters{top:14vh;transform:none;flex-direction:row;gap:2.1vw}
+  .entered #encounters button{gap:.26em;font-size:14px}
+  #hero{top:42%}
+}
+@media(max-width:410px) and (orientation:portrait){
+  .entered #home{gap:0}
+}
+@media(max-width:375px) and (orientation:portrait){
+  .entered .tools{gap:3px}
+  #encounters svg{width:1.47em}
+  #encounters button{letter-spacing:0}
+}
+@media(max-height:745px) and (max-aspect-ratio:9/10){
+  #hero{bottom:calc(135px + 10.2vh)}
+  #hero #encounters{top:calc(100% + 5px)}
+}
+@media(max-height:610px) and (max-aspect-ratio:9/10){
+  #hero{bottom:calc(141px + 8vh)}
+  #city-buttons{bottom:48px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #hero #encounters{gap:0}
+  #hero #encounters button{padding:0 2px}
+}
+@media(pointer:coarse) and (min-aspect-ratio:10/9) and (min-height:561px){
+  .entered #encounters{top:33%;gap:5px}
+}

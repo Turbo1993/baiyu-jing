@@ -1,0 +1,51 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const script=fs.readFileSync(require('node:path').join(__dirname,'../dist/quality.js'),'utf8');
+function trial(device,saved,storage=true){
+  const element=()=>({hidden:true,events:{},setAttribute(k,v){this[k]=v},addEventListener(k,h){this.events[k]=h}});
+  const choices=['auto','0','1','2'].map(t=>Object.assign(element(),{dataset:{tier:t}}));
+  const nodes={},get=id=>nodes[id]??=element();
+  get('quality-menu').querySelectorAll=()=>choices;
+  const ctx={innerWidth:1920,innerHeight:1080,devicePixelRatio:1.5,matchMedia:()=>({matches:false}),
+    window:{},performance:{now:()=>time},document:{...element(),hidden:false,getElementById:get},
+    localStorage:{getItem(){if(!storage)throw Error();return saved},setItem(k,v){if(!storage)throw Error();saved=v}}};
+  vm.runInNewContext(script,ctx);
+  let time=0,changes=0;
+  const renderer={domElement:{width:1,height:1},getContext:()=>({getParameter:()=>device,getExtension:()=>({})})};
+  const messages=[];
+  const q=ctx.window.createBaiyuQuality(renderer,()=>changes++,msg=>messages.push(msg));
+  const step=(n,dt)=>{for(let i=0;i<n;i++){time+=dt;q.measure(dt)}};
+  const set=i=>choices[i].events.click();
+  const pixels=()=>q.scale()**2*ctx.innerWidth*ctx.innerHeight;
+  step(60,70);assert.equal(changes,0);
+  get('quality').events.click();q.active(true);
+  assert.equal(get('quality-menu').hidden,false);
+  return {q,set,step,pixels,get,messages,saved:()=>saved};
+}
+const basic=trial('ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11)',null);
+assert.equal(basic.q.tier(),0);
+basic.step(3,110);assert(basic.pixels()>500000);
+basic.step(16,80);assert(basic.pixels()<331000);
+basic.step(600,16);assert.equal(basic.q.tier(),0);
+basic.set(3);basic.step(80,90);assert.equal(basic.q.tier(),2);assert.equal(basic.saved(),'2');
+basic.set(1);assert(basic.pixels()<331000);
+const fast=trial('NVIDIA GeForce RTX','auto');
+fast.step(490,16);assert.equal(fast.q.tier(),2);
+fast.step(45,80);assert.equal(fast.q.tier(),0);
+const blocked=trial('SwiftShader',null,false);
+blocked.set(2);blocked.step(30,62);assert.equal(blocked.q.tier(),1);
+assert.match(blocked.get('render-device').textContent,/软件渲染/);
+const surge=trial('RTX','2');
+surge.step(1,121);surge.step(1,120);surge.step(1,350);
+assert.equal(surge.q.tier(),2);surge.step(1,121);assert.equal(surge.q.tier(),0);
+assert.equal(surge.messages.length,1);assert(surge.q.protected);
+assert.match(surge.messages[0],/已自动切换流畅画质以保障御剑体验/);
+surge.step(9,700);assert.equal(surge.messages.length,1);
+assert.equal(surge.get('render-rate').textContent,'1.4 帧 / 秒');
+surge.step(3,1000);assert.equal(surge.get('render-rate').textContent,'1 帧 / 秒');
+surge.step(600,16);assert.equal(surge.q.tier(),0);
+surge.set(3);surge.step(1,351);assert.equal(surge.q.tier(),0);
+surge.step(1000,16);surge.set(3);surge.step(1,400);
+assert.equal(surge.messages.length,1,'a quality protection tip is shown only once per session');
+assert.equal(trial('SwiftShader','2').q.tier(),0);
+assert.equal(trial('Intel UHD Graphics 620','2').q.tier(),0);
+console.log('Verified emergency downgrade, debounce, safe startup, warm-up, manual modes and disabled browser storage.');

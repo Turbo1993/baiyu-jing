@@ -1,0 +1,451 @@
+/* 玉简 · 月下瑶光 */
+:root{--rice:#f4e0b7;--mint:#aff3e6;--fog:#c3dfe0;--vane:#d2f5eb38;--silk:#f9dba955}
+#hero #sword,#hero #encounters,body:not(.cultivating) #dao-tools,
+.entered:not(.cultivating) #open-scroll,.cultivating #encounters,
+.awakening .mode-note,.racing #interface,.racing #restore-ui,.racing #toast{display:none!important}
+#hero .choices,#hero .mode-note{display:grid;grid-template-columns:repeat(2,clamp(170px,13.5vw,250px));gap:clamp(14px,1.4vw,28px);justify-content:center}
+#hero .choices button.cut{width:100%;font-size:clamp(18px,1.4vw,28px);letter-spacing:.1em}
+#hero .mode-note{color:#edf9f4e0;font-size:clamp(13px,1vw,19px);letter-spacing:.15em;margin-top:15px;text-shadow:0 1px 6px #071731,0 1px 10px #071731}
+#hero .mode-note span{display:block;text-align:center}
+#immortal-hud{position:absolute;inset:0;font-size:clamp(15px,1.12vw,21px);letter-spacing:.05em;
+  color:var(--paper);text-shadow:0 1px 5px #00132a,0 0 7px #031f35}
+#quest-strip,#wind-message,#talk,#cast-sword{position:absolute;isolation:isolate}
+#quest-strip{top:calc(max(12.5vh,84px) + 54px);left:var(--edge);width:max-content;max-width:min(315px,27vw);display:flex;gap:7px;flex-direction:column}
+#quest-strip:before,#wind-message:before,#cast-sword:before{content:'';position:absolute;inset:-26% -37% -34% -53%;z-index:-1;
+  background:radial-gradient(ellipse,#02152cd1 6%,#0319338a 43%,transparent 72%)}
+.ask-tools,#ask-entry,#trace-path{display:flex;align-items:center}
+.ask-tools{gap:17px;font-size:1.08em}
+#ask-fold,#open-journey,#trace-path{height:2em;letter-spacing:.09em}
+#ask-fold{color:var(--rice);gap:5px;padding-left:15px;border-left:1px solid var(--silk);height:1.15em}
+#ask-fold svg{width:.93em;transition:transform .2s}
+#ask-fold[aria-expanded=false] svg{transform:rotate(180deg)}
+#open-journey svg{width:1.63em;height:1.63em;color:var(--rice)}
+#immortal-hud kbd{font:14px Georgia;color:var(--paper);border:1px solid #d2ede192;border-radius:4px;padding:2px 6px}
+#ask-entry{flex-direction:column;align-items:flex-start;text-align:left;gap:3px;position:relative;
+  border-left:1px solid #f7deae96;padding:.18em .64em;line-height:1.52;letter-spacing:.065em}
+#ask-entry:before{content:"";position:absolute;top:.82em;left:-3.5px;background:var(--rice);width:6px;height:6px;transform:rotate(45deg)}
+#ask-title{font-size:1.06em;font-weight:400;color:#fff0c9}
+#ask-title:after{content:"　›";color:var(--mint)}
+#ask-hint{font-size:.95em;letter-spacing:.05em}
+#current-vein,#trace-path{color:var(--mint);font-size:.95em;align-self:flex-start;letter-spacing:.03em}
+#trace-path{color:#ffe1ac;height:auto;text-align:left}
+#talk{bottom:31%;left:50%;transform:translateX(-50%);padding:.7em .95em;
+  border-block:1px solid var(--silk);background:#082437db;backdrop-filter:blur(5px);white-space:nowrap;
+  color:#fff3ce;letter-spacing:.12em;clip-path:var(--cut)}
+.priority-site #pick-herb kbd{display:none}
+@media (min-width:781px) and (min-height:531px){
+ #talk{left:66%;bottom:31%;font-size:1em}
+ .cultivating #pick-herb{translate:8% 0}
+}
+#talk svg{width:1.23em;color:var(--mint)}
+#cast-sword{font-size:1.11em;right:var(--edge);bottom:max(18vh,132px);height:45px}
+#cast-sword svg{color:var(--rice);width:1.54em}
+#cast-sword:before,#wind-message:before{inset:-67% -37%}
+#cast-sword:disabled{color:#b7d8d5}
+#wind-message{left:50%;top:23%;transform:translate(-50%,10px);font-size:1.15em;letter-spacing:.12em;
+  color:#fff0c9;text-align:center;opacity:0;transition:transform .55s,opacity .5s;white-space:nowrap}
+#wind-message.show{opacity:1;transform:translate(-50%,0)}
+#takeoff[aria-disabled=true]{opacity:.69}
+.cultivating #realm-name{letter-spacing:.09em}
+.cultivating #attune{top:14%}
+#quest-strip #elixir-clock{position:static;color:#ffe1ac;white-space:normal;line-height:1.55;max-width:100%;letter-spacing:.055em}
+.cultivating #helm-hint{max-width:44vw}
+.cultivating #walk-place{font-size:.88em}
+#recipe-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 7px;margin-bottom:16px}
+#recipe-tabs button{padding:.32em 0 .5em}
+#ward-info{position:absolute;top:calc(max(5vh,env(safe-area-inset-top),20px) + 48px);left:var(--edge);display:flex;align-items:center;
+  flex-wrap:wrap;gap:12px;font-size:clamp(14px,1.06vw,20px);color:var(--mint);letter-spacing:.1em}
+#take-pill{font-size:.96em;color:var(--rice);padding:.45em .62em;background:#13253698;border:1px solid var(--silk)}
+#take-pill:disabled{opacity:.68}
+#bolts i{width:min(3.8vw,69px)}
+#journal.immortal{--rim:clamp(18px,2.45vw,48px);padding:0;margin:auto;max-height:min(91dvh,1000px);max-width:96vw;
+  width:min(94vw,620px);overflow:hidden;border:1px solid #edd8a687;border-radius:4px;
+  font-size:clamp(15px,1.12vw,21px);color:var(--paper);font-family:var(--serif);letter-spacing:.06em;
+  box-shadow:0 20px 59px #01112470,inset 0 0 0 5px #0e2635b8,inset 0 0 0 6px #e0bd815c;
+  background:radial-gradient(ellipse at 18% 0,#315a69b5,transparent 64%),#091f31f5;isolation:isolate}
+#journal.immortal::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;opacity:.31;
+  background:repeating-linear-gradient(92deg,#fff1 0,transparent 1px,transparent 4px),repeating-linear-gradient(0deg,#fff1 0,transparent 1px,transparent 5px)}
+#journal.immortal::backdrop{background:#03111fb0;backdrop-filter:blur(5px)}
+#journal.immortal button{position:relative;letter-spacing:.06em;min-height:35px;color:inherit;font-size:1em;transition:color .22s,background-color .22s}
+#journal.immortal button:disabled{opacity:.62;cursor:default;filter:none}
+#journal.immortal button:hover:not(:disabled),#journal.immortal button:focus-visible{color:#fff2c6;filter:drop-shadow(0 0 7px #9ff8e847)}
+#journal.immortal button:focus-visible{outline:1px solid #ffe5b587;outline-offset:1px}
+#journal.immortal #close-journal{position:absolute;z-index:4;top:14px;right:14px;color:var(--gold);width:35px;height:35px;border:1px solid var(--vane);border-radius:50%}
+#journal svg,#immortal-hud svg{fill:none;stroke:currentColor;stroke-width:1.36;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#close-journal svg{width:23px}
+#journal.immortal #scroll-host{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9ad8d249 transparent;max-height:min(91dvh - 3px,998px)}
+#journal.immortal.paper-dialog #scroll-host{padding:calc(var(--rim) + 14px)}
+#journal.immortal h2,#journal.immortal h3,#journal.immortal strong,#journal.immortal h4{margin:0;font-weight:400;color:#ffe8ba;letter-spacing:.105em}
+#journal.immortal h2{font-family:Brush,var(--serif);font-size:clamp(30px,2.9vw,51px);line-height:1.14}
+#journal.immortal h3{font-size:1.21em;letter-spacing:.08em}
+#journal.immortal h4{font-size:1.12em}
+#journal.immortal small{font-size:.88em;line-height:1.5;letter-spacing:.03em;color:#c1dadd}
+#journal.immortal p{font-size:.99em;color:var(--fog);line-height:1.73;margin:.45em 0;letter-spacing:.04em}
+#journal.immortal.paper-dialog p{font-size:1.04em;margin:1em 0 1.3em}
+#journal.immortal [data-notice],#journal.immortal .gift{color:var(--mint)}
+.leaf-label{display:flex;align-items:center;gap:12px;font-size:.89em;color:var(--mint);letter-spacing:.16em;margin-bottom:13px}
+.leaf-label i{display:inline-block;width:7px;height:7px;border:1px solid var(--rice);transform:rotate(45deg)}
+.leaf-label:after{content:'';height:1px;width:6em;background:linear-gradient(90deg,#ffda97a6,transparent)}
+#journal .paper-actions,.choice-line,.fate-base,.slots,.marks,.pose-tools,.couplet,.pages{display:flex;align-items:center;gap:.71em}
+#journal .paper-actions{flex-wrap:wrap;gap:.65em}
+#journal.immortal .thin,#journal .paper-actions button,#journal .choice-line button,#journal .pose-tools button,#journal .slots button,
+#journal .pouch button,#journal .marks button{border:1px solid var(--vane);padding:.4em .74em;color:var(--gold);font-size:.95em;white-space:nowrap}
+#journal.immortal .chosen,#journal.immortal .thin:hover:not(:disabled),#journal .paper-actions button:hover:not(:disabled),
+#journal .choice-line button:hover,#journal .pose-tools button:hover{color:#fff0c8;border-color:var(--silk);background-color:#91e4d51b}
+#journal.immortal .seal-btn{padding:.74em 1.21em;color:#103039;border:0;letter-spacing:.11em;clip-path:var(--cut);
+ background-color:#c4e8d9;box-shadow:inset 0 0 0 4px #94beb0,inset 0 0 0 5px #e3fae4;white-space:nowrap}
+#journal.immortal .seal-btn:hover:not(:disabled),#journal.immortal .seal-btn:focus-visible{color:#112f38;background-color:#e2f7ec;filter:none}
+#journal .paper-actions .seal-btn{font-size:.95em;padding:.62em 1em}
+#journal.immortal.paper-fate{width:min(92vw,910px)}
+#journal.immortal.paper-speaker{width:min(90vw,858px)}
+#journal.immortal.paper-speaker #scroll-host{padding:0}
+.immortal-voice{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center}
+.speaker{grid-column:1;align-self:center;aspect-ratio:1/1.61;width:calc(100% - 9px);margin:9px 0 9px 9px;position:relative;min-height:0;
+  background-size:500% auto;background-repeat:no-repeat;background-color:#112a3a;
+  mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.speaker:has(canvas){overflow:hidden;background:radial-gradient(ellipse at 46% 32%,#729597,#294e62 52%,#112a3a 91%)}
+.speaker>.studio-host{position:absolute;inset:0}
+.speaker:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#112a3a 1%,transparent 22%);pointer-events:none}
+#journal.immortal .speaker button.admire{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);z-index:3;
+  background-color:#102937ab;backdrop-filter:blur(3px);font-size:.86em;min-height:30px;padding:.41em .77em}
+#journal.immortal.paper-album{width:min(94vw,1060px)}
+.visitors{display:grid;grid-template-columns:54% 1fr;min-height:0}
+.visitors .dressing{min-height:clamp(430px,77dvh,720px)}
+.visitors .dressing:before{background-position:32% 35%;opacity:.68;filter:blur(6px) saturate(.72)}
+.visitor-text{align-self:center;padding:52px clamp(23px,3.1vw,55px) 42px;min-width:0}
+.visitor-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:1.6em 0 2.3em}
+#journal.immortal .visitor-nav button{padding:.25em;font-size:.935em;border:1px solid var(--vane);color:var(--fog)}
+#journal.immortal .visitor-nav button.chosen{border-color:var(--silk);color:var(--gold)}
+#journal.immortal .visitor-text p{margin:.9em 0;letter-spacing:.06em;line-height:1.94}
+#journal .visitor-text .paper-actions{border-top:1px solid var(--vane);padding-top:1.5em;margin-top:1.4em}
+@media (max-width:760px) and (orientation:portrait){
+  .visitors{display:block}
+  #journal.immortal .visitors .dressing{height:clamp(230px,45dvh,510px);min-height:0}
+  .visitor-text{padding:17px 22px 23px}
+  .visitor-text .leaf-label{margin-bottom:7px}
+  .visitor-nav{margin:.7em 0 1em}
+  #journal.immortal .visitor-text p{margin:.44em 0;line-height:1.62}
+  #journal .visitor-text .paper-actions{padding-top:.8em;margin-top:.7em}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .visitor-text{padding:11px 29px 13px 18px;font-size:13px}
+  .visitor-text .leaf-label{display:none}
+  .visitors{grid-template-columns:48% 1fr}
+  #journal.immortal .visitors .dressing{min-height:0;height:100%}
+  .visitor-nav{margin:.61em 0}
+  #journal.immortal .visitor-text p{margin:.4em 0;line-height:1.51}
+  #journal .visitor-text .paper-actions{padding-top:.75em;margin-top:.6em}
+}
+.speaker-words{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:calc(var(--rim) + 14px) calc(var(--rim) + 12px) var(--rim) var(--rim)}
+.birth,.bio{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:stretch}
+.dressing{position:relative;isolation:isolate;min-width:0;min-height:417px;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(ellipse at 51% 43%,#8cb5b9 0,#3e6979 45%,#152f41 78%,#11293a 100%);overflow:hidden;overflow:clip}
+.dressing:before{content:"";position:absolute;inset:-10px;z-index:-2;
+  background-position:46% 26%;background-size:cover;
+  filter:blur(3.8px) saturate(.86);opacity:.87}
+.dressing:after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 44% 32%,#b4f5fa16 8%,#10345536 62%,#061c31c9 112%),
+  linear-gradient(0deg,#0b273d 2%,#08263dde 12%,#16395143 30%,#1734500f 80%)}
+.studio-host:focus-within{outline:1px solid #e9dfaf70;outline-offset:-3px}
+.finger-zoom{display:none}
+@media(pointer:coarse){
+ .wheel-zoom{display:none}
+ .finger-zoom{display:inline}
+}
+.studio-host{width:100%;flex:1;position:relative;min-height:0}
+.studio-host canvas{position:absolute!important;inset:0}
+.stage-hint{font-size:.81em;color:#d9efecbd;display:block;text-shadow:0 1px 3px #0a1f34;letter-spacing:.09em;margin-top:8px}
+.pose-tools{justify-content:center;gap:5px;margin:12px 0 19px}
+#journal .pose-tools button{padding:.3em .65em;min-height:32px}
+.birth-text{padding:clamp(31px,4vw,64px) clamp(21px,3vw,52px) clamp(24px,2.8vw,49px);display:flex;justify-content:center;flex-direction:column}
+.fate-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:20px 0;color:var(--gold);font-size:.95em;white-space:nowrap}
+.fate-top label{display:flex;gap:.5em;align-items:center}
+#journal .fate-top b{margin:0;color:var(--rice);font:1.24em Georgia}
+.fate-top input,#journal textarea{font:inherit;letter-spacing:.08em;appearance:none;border:0;color:#f5fffa;background:none;user-select:text}
+.fate-top input{border-bottom:1px solid var(--silk);width:6.2em;padding:6px .3em}
+.fate-top input:focus,#journal textarea:focus{outline:1px solid var(--silk)}
+#journal textarea{display:block;font:14px/1.45 Consolas,monospace;width:100%;height:min(30dvh,260px);padding:14px;background:#020e214d;border:1px solid var(--vane);margin:16px 0;resize:vertical}
+.root-set{display:grid;gap:9px}
+#journal .root-set button{gap:14px;justify-content:start;text-align:left;padding:13px 15px;border:1px solid var(--vane)}
+.root-set svg{width:1.9em;height:1.9em;color:var(--mint)}
+.root-set span{display:flex;flex-direction:column;gap:3px;flex:1}
+.root-set strong{font-size:1.09em}
+.root-set i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--silk)}
+.root-set .chosen i{background:var(--rice);box-shadow:0 0 8px var(--silk)}
+#journal .root-set button.chosen{border-color:#efcf8eb8}
+#journal .root-set .chosen svg{color:var(--rice)}
+.fate-base{margin:23px 0 4px;gap:14px}
+.fate-base .seal-btn{flex:1;font-size:1.15em!important}
+#journal .fate-base .thin{height:3.1em}
+#journal.immortal .inline-note{font-size:.89em;margin-bottom:0}
+#journal.immortal.paper-book{width:min(94vw,1060px)}
+.book-frame{height:min(88dvh,785px);display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+.book-header,.book-foot,.skill-line,.sheet-head,.scroll-line{display:flex;justify-content:space-between;align-items:center;gap:.8em}
+.book-header{padding:18px 69px 15px var(--rim);border-bottom:1px solid var(--vane)}
+#journal .book-header h2{font-size:2em}
+.pages{gap:4px;align-self:stretch;flex:1;justify-content:flex-end}
+#journal .pages button{padding:.45em 1em;color:var(--gold);border-bottom:1px solid transparent;gap:.45em}
+#journal .pages button.chosen{border-color:var(--rice);color:var(--rice)}
+.pages svg{width:1.38em}
+.page-inside{min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;padding:var(--rim);scrollbar-width:thin;scrollbar-color:#b0e3db5b transparent}
+.book-foot{padding:11px var(--rim) 16px;border-top:1px solid var(--vane);font-size:.89em;color:var(--fog)}
+.bio{grid-template-columns:33% minmax(0,1fr);gap:var(--rim);min-height:100%}
+.bio .dressing{min-height:340px;max-height:min(585px,calc(88dvh - 241px));border:1px solid var(--vane)}
+.details{min-width:0;align-self:center}
+.sheet-head{line-height:1.38}
+.sheet-head span,.skill-line span,.choice-line span{font-size:.94em;color:var(--fog);letter-spacing:.04em}
+.phases{display:flex;margin:22px 0 23px;gap:7px}
+.phase{flex:1;min-width:0}
+.phase div{margin-top:9px;display:flex;gap:2px}
+.phase i{display:block;flex:1;height:3px;background:#75909947}
+.phase i.filled{background:#acd8ce}
+#journal .phase strong{color:#839ca8;font-size:.93em}
+#journal .phase.past strong{color:#cee4dc}
+#journal .phase.present strong{color:#ffdfa5}
+.phase.present i.filled{background:#ffdba0;box-shadow:0 0 11px #ffce8a99}
+#journal .skill-line strong{color:var(--paper)}
+.power{height:3px;margin:12px 0 18px;background:#142c3a}
+.power i{display:block;height:100%;background:#a5f9e2;box-shadow:0 1px 9px #b3e8de80}
+.stat-belt{display:grid;grid-template-columns:repeat(6,1fr);margin:11px 0 9px;gap:5px}
+.stat-belt span{display:flex;gap:5px;flex-direction:column;align-items:center;border-right:1px solid var(--vane)}
+.stat-belt span:last-child{border:0}
+#journal .stat-belt strong{font:1.35em Georgia;color:var(--paper)}
+#journal.immortal .impact{font-size:.88em;letter-spacing:.015em;text-align:center;color:var(--mint)}
+#journal.immortal .warn{color:#ffbb97}
+.scroll-line{padding:1em 0;border-top:1px solid var(--vane)}
+#journal .scroll-line p{line-height:1.58;margin:.28em 0 0;font-size:.94em}
+#journal .scroll-line :is(.paper-actions,button,small){flex-shrink:0}
+#journal .scroll-line button{font-size:.92em}
+#journal .details>.paper-actions{margin-top:.73em}
+.sheet-head+.scroll-line{margin-top:.9em}
+.couplet{justify-content:space-around;color:var(--mint);padding:1em;margin:1em 0;border-block:1px solid var(--vane)}
+.shelf,.pouch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--rim);margin-top:17px}
+.shelf .scroll-line:last-child{border-bottom:1px solid var(--vane)}
+#journal .shelf .paper-actions{flex-direction:column;gap:6px}
+#journal .shelf .paper-actions button{min-height:30px;padding:.28em .63em}
+#journal .unknown strong{color:var(--gold)}
+.grade{display:inline-flex;justify-content:center;align-items:center;width:1.5em;height:1.72em;border:1px solid currentColor;
+ margin-right:.58em;font-size:.82em;letter-spacing:0;font-style:normal;color:var(--fog);border-radius:46%}
+.grade-天{color:#ffd898}.grade-地{color:#dabbff}.grade-玄{color:var(--mint)}
+.choice-line{padding-bottom:1.13em;margin-bottom:1.2em;border-bottom:1px solid var(--vane)}
+.choice-line span{margin-right:auto}
+.jade-dot{margin-right:9px;font-size:.79em}
+#journal .armory .scroll-line{padding:.86em 0}
+#journal .looking strong{color:var(--mint)}
+#journal.immortal .looking{border-color:#92e2ce82}
+.slots,.marks,.pouch{margin:.98em 0 1.2em;display:flex;align-items:stretch;gap:.62em;flex-wrap:wrap}
+#journal .slots button,#journal .marks button,#journal .pouch button{white-space:normal;min-width:0;flex:1;gap:.25em;padding:.84em .45em;flex-direction:column}
+#journal .slots button{min-width:7.22em}
+.slots .chosen:disabled{opacity:1!important}
+.recipes{gap:.9em}
+.recipes article{border:1px solid var(--vane);padding:1em 1.1em;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.51em;align-items:center}
+#journal .recipes article h4{display:flex;gap:.5em;align-items:center;color:var(--glaze);grid-column:1 / -1}
+#journal .recipes article small{margin-left:auto;font-size:.83em}
+#journal .recipes article p{grid-column:1 / -1;margin:0;font-size:.92em;align-self:flex-start}
+#journal .recipes article div{color:var(--mint);font-size:.92em;letter-spacing:.015em}
+#journal .recipes article button{padding:.55em .78em;font-size:.88em}
+.pagoda{border-top:1px solid var(--vane);padding:1.04em 0}
+#journal .pagoda .paper-actions{margin-top:.9em}
+.answer-list{display:grid;gap:5px;margin-bottom:1.3em}
+#journal .answer-list button{padding:.87em .5em;justify-content:flex-start;gap:14px;text-align:left;border-bottom:1px solid var(--vane)}
+.answer-list button i{font-style:normal;color:var(--rice)}
+.answer-list button span{margin-left:auto;color:var(--mint)}
+.answer-list button:hover{background:#88cdc911}
+.petals{display:flex;justify-content:space-around;padding:.6em 0}
+#journal .petals button{flex-direction:column;padding:1.3em;flex:1;border:1px solid var(--vane);border-radius:50%;max-width:5.7em;aspect-ratio:1;color:#eed1d4}
+#journal .petals button.chosen,#journal .petals button:active{color:#253a42;background:#ffe4b9;box-shadow:0 0 30px #ffdf9c99}
+.petals svg{height:1.7em;width:1.7em}
+#race-hud{position:fixed;inset:0;pointer-events:none;outline:none;color:#fffbef;text-shadow:0 2px 6px #021329,0 2px 16px #011d36;
+  background:linear-gradient(#001c34a8,transparent 30%,transparent 75%,#061e36b3);letter-spacing:.1em;font-size:clamp(16px,1.25vw,24px)}
+#race-hud button{pointer-events:auto;touch-action:none;text-shadow:inherit;color:#ffeac2}
+.race-top,.race-data,#race-rings,.run-guide,#race-hand,.race-pad{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.1em;white-space:nowrap}
+.race-top{top:max(3.6vh,18px)}
+.race-top strong{font-weight:400;color:var(--rice);font-size:1.36em}
+.race-top button{padding:.45em .78em;background:#05263d99;border:1px solid var(--silk);font-size:.94em}
+#race-rings{top:calc(max(3.6vh,18px) + 3.25em);gap:6px}
+#race-rings i{height:4px;width:clamp(13px,2.4vw,42px);background:#d3e9f45e;transform:skewX(-33deg)}
+#race-rings i.hit{background:#b7ffea;box-shadow:0 1px 11px #92ffe3}
+#race-rings i.miss{background:#fc9b82}
+.race-data{top:calc(max(3.6vh,18px) + 4.15em);font-family:Georgia,var(--serif);color:#d2ffed}
+#race-hand{bottom:13%;gap:8px;flex-direction:column;isolation:isolate}
+#race-hand:before{content:"";position:absolute;inset:-50% -70%;background:radial-gradient(ellipse,#0319338f,transparent 70%);z-index:-1}
+#race-hand strong{font-weight:400;color:#fff0c6;letter-spacing:.16em;font-size:1.65em}
+#race-hand small{font-size:.92em}
+.run-guide{bottom:4%;font-size:.94em;white-space:normal;text-align:center}
+.race-pad{display:none}
+@media (pointer:coarse),(max-width:780px){
+ #immortal-hud kbd,.run-guide{display:none}
+ .race-pad{display:flex;bottom:max(4vh,23px);width:92vw;justify-content:space-between;gap:6px}
+ .race-pad button{height:clamp(41px,11.5vw,65px);aspect-ratio:1;letter-spacing:0;background:#031b30a8;border:1px solid #ccead7ab;border-radius:50%}
+ .race-pad .held{background:#4f928d}
+ #race-hand{bottom:max(16vh,92px)}
+ #cast-sword{bottom:max(31vh,275px)}
+}
+@media (max-width:1050px){
+ #journal .pages button{padding:.5em .55em}
+ #journal .pose-tools button{padding:.26em .4em}
+ #journal .pose-tools{gap:3px}
+ .bio{grid-template-columns:31% minmax(0,1fr)}
+ .birth{grid-template-columns:38% minmax(0,1fr)}
+ .birth-text{padding:30px 23px}
+ #quest-strip{max-width:30vw}
+ #wind-message{font-size:.96em}
+ .fate-top{gap:5px}
+ .fate-top input{width:4.65em}
+ .pages{gap:0}
+ .choice-line{gap:6px}
+}
+@media (max-width:780px),(max-aspect-ratio:4/5){
+ #hero .choices button.cut{width:100%;font-size:clamp(14px,3.68vw,20px)}
+ #hero .mode-note{font-size:clamp(11px,2.84vw,15px);letter-spacing:.03em;margin-top:12px}
+ #hero .choices,#hero .mode-note{gap:12px;grid-template-columns:repeat(2,min(40vw,198px))}
+ #quest-strip{top:max(14vh,110px);max-width:48vw;font-size:14px;gap:5px}
+ .swording #quest-strip{top:max(19vh,156px)}
+ #talk{bottom:max(34%,268px);font-size:.93em}
+ .ask-tools{gap:10px}
+ #ask-fold{padding-left:9px}
+ #wind-message{width:92vw;top:48%;font-size:14px;white-space:normal}
+ .cultivating #attune{top:42%;max-width:90vw;font-size:14px}
+ #current-vein{font-size:12px}
+ #cast-sword{font-size:15px}
+ #journal.immortal{width:95vw;max-height:94dvh;--rim:16px;font-size:14px}
+ #journal.immortal #scroll-host{max-height:calc(94dvh - 4px)}
+ #journal.immortal.paper-dialog #scroll-host{padding:33px 24px 24px}
+ #journal.immortal.paper-book,#journal.immortal.paper-fate{width:95vw}
+ #journal.immortal.paper-speaker{width:min(94vw,525px)}
+ .immortal-voice{display:block;position:relative}
+ .speaker{width:clamp(84px,27vw,132px);aspect-ratio:.68;min-height:0;margin:15px 1em .6em 17px;float:left;
+   mask-image:none;outline:1px solid var(--silk);outline-offset:-2px;clip-path:var(--cut)}
+ .speaker-words{padding:32px 20px 24px}
+ .speaker-words .leaf-label{font-size:.82em;letter-spacing:.05em;gap:6px}
+ .speaker-words .leaf-label:after{display:none}
+ #journal .speaker-words p{font-size:1em;letter-spacing:.03em;line-height:1.7}
+ .speaker-words .answer-list,.speaker-words .paper-actions,.speaker-words .gift{clear:both}
+ #journal .book-header h2{display:none}
+ #journal.immortal #close-journal{top:10px;right:10px;min-height:30px;width:31px;height:31px;background:#112f43bd}
+ .book-header{padding:8px 47px 7px 9px}
+ .pages{justify-content:space-around}
+ #journal .pages button{padding:.3em .28em;font-size:clamp(12px,3.2vw,15px);letter-spacing:.03em;flex-direction:column;gap:2px}
+ .pages svg{width:19px;height:19px}
+ .book-frame{height:91dvh}
+ .book-foot{font-size:.83em;gap:.48em;padding:9px 13px 12px}
+ .birth,.bio{display:flex;flex-direction:column;gap:0}
+ .birth-text{padding:14px 20px 21px}
+ .birth-text .leaf-label{display:none}
+ #journal .birth-text h2{font-size:26px}
+ .fate-top{margin:10px 0}
+ .fate-base{margin:13px 0 0}
+ #journal .root-set button{padding:9px 11px;gap:11px}
+ .root-set{gap:6px}
+ #journal .dressing{min-height:0;height:clamp(210px,34vh,320px);width:100%;flex-shrink:0;position:relative}
+ .dressing:before{background-position:49% 28%}
+ #journal .pose-tools{position:absolute;right:14px;bottom:13px;z-index:2;gap:5px;flex-direction:column}
+ #journal .pose-tools button{min-width:44px;background-color:#17384cb0}
+ #journal .pose-tools button.chosen{background:#355458}
+ .stage-hint{position:absolute;bottom:8px;left:11px;writing-mode:vertical-rl;font-size:11px}
+ .details{width:100%;margin-top:20px}
+ .stat-belt,.phases{gap:4px}
+ .phase strong{white-space:nowrap}
+ #journal .sheet-head h3{font-size:1.08em}
+ #journal .sheet-head span,.skill-line span{font-size:.86em}
+ .choice-line{flex-wrap:wrap;margin-bottom:.6em;padding-bottom:.7em}
+ .shelf{grid-template-columns:1fr}
+ #journal .choice-line button,#journal .paper-actions button{padding:.45em .62em;white-space:normal}
+ .slots,.marks,.pouch{gap:4px;margin:.74em 0}
+ #journal .marks button,#journal .pouch button{padding:.6em .2em;font-size:.92em}
+ #journal .pouch button{min-width:6.5em}
+ #journal .couplet{font-size:.92em;padding:.72em}
+ .choice-line span{display:none}
+ .scroll-line{gap:.6em}
+ #journal .scroll-line button{font-size:.92em;white-space:normal}
+ #journal .armory .paper-actions{flex-direction:column;gap:4px}
+ #journal .slots button{min-width:5.75em}
+ #journal .slots small{font-size:.84em}
+ #journal .petals button{padding:.6em}
+ #ward-info{top:max(15vh,108px);font-size:13px;gap:4px;flex-direction:column;align-items:start}
+ #bolts{gap:4px}#bolts i{width:3vw}
+}
+@media (max-height:530px) and (orientation:landscape){
+ #hero .choices{grid-template-columns:repeat(2,138px)}
+ #hero .choices button.cut{height:41px;width:100%;font-size:14px}
+ #journal.immortal.paper-speaker{width:min(95vw,795px)}
+ #journal.immortal.paper-speaker .speaker{width:auto;aspect-ratio:1/1.64;float:none;height:min(78dvh,360px);min-height:0;margin:.55em auto}
+ .immortal-voice{display:grid;grid-template-columns:min(53dvh,32%) 1fr}
+ .speaker-words{padding:19px 42px 16px 15px;font-size:14px}
+ .speaker-words .leaf-label{margin-bottom:5px}
+ #journal.immortal.paper-speaker p{margin:.59em 0;line-height:1.42}
+ #journal.immortal.paper-speaker .answer-list button{min-height:32px;padding-block:.14em}
+ #journal.immortal.paper-speaker .answer-list{margin:.4em 0}
+ #hero .mode-note{display:none}
+ #quest-strip,.swording #quest-strip{top:26vh;font-size:13px;max-width:32vw}
+ #quest-strip .ask-tools{gap:6px}
+ #ask-hint,.swording #dao-tools{display:none}
+ #ask-entry{padding-block:0}
+ #ask-title{font-size:13px}
+ #current-vein{font-size:12px}
+ #trace-path{font-size:12px;max-width:27vw}
+ #talk{bottom:24%}
+ #cast-sword{bottom:21%;right:26%}
+ #wind-message{top:34%;font-size:14px}
+ .race-top{top:10px}#race-hud{font-size:13px}
+ #race-rings{top:52px}.race-data{top:62px}
+ #race-hand{bottom:15%}#race-hand strong{font-size:17px}
+ .race-pad{bottom:6px;justify-content:center;gap:14px}
+ .race-pad button{height:43px}
+ .birth,.bio{display:grid;grid-template-columns:34% 1fr}
+ .birth-text{padding:28px 22px}
+ .birth .dressing{position:sticky;top:0}
+ #journal .dressing{min-height:0;height:85dvh}
+ #journal.immortal #scroll-host{max-height:90dvh}
+ #journal .book-frame{height:89dvh}
+ #journal .book-foot,.stage-hint{display:none}
+ #journal .pose-tools{position:static;flex-direction:row;flex-wrap:wrap;margin:5px 0 10px}
+ .bio{gap:14px}.bio .details{margin-top:0}
+ .bio .dressing{position:sticky;top:0;height:63vh!important}
+}
+@media(prefers-reduced-motion:reduce){#wind-message,#journal button{transition:none!important}}
+
+/* 月下照影 · one canvas shared with the smaller folio */
+#journal.immortal .dressing>.inspect{display:grid;place-items:center;position:absolute;top:13px;left:13px;
+  z-index:3;background:#09273975;border:1px solid #ddf0e986;border-radius:50%;
+  width:32px;height:32px;min-height:0;color:#e4f8ef;padding:0;backdrop-filter:blur(7px)}
+.inspect svg{width:18px;height:18px}
+#journal.immortal.observing{width:min(95vw,1540px);height:min(92dvh,1040px);max-height:94dvh;backdrop-filter:none;
+  border:1px solid #f6dfaa88;box-shadow:0 18px 100px #0009}
+#journal.immortal.observing::backdrop{background:#020f1ded;backdrop-filter:none}
+#journal.immortal.observing #scroll-host,#journal.immortal.observing .inspect{display:none}
+#journal.observing>.dressing{height:100%;width:100%;max-height:none;min-height:0;position:relative;border:0}
+#journal.observing>.dressing:before{background-position:50% 38%;opacity:.71;filter:blur(4px) saturate(.8)}
+#journal.observing .studio-host:is([data-studio="face"],[data-studio="guest"],[data-studio="likeness"]){
+  mask-image:linear-gradient(0deg,transparent 0%,#000 17%)}
+#journal.observing>.dressing:after{background:linear-gradient(0deg,#071b2cfa,transparent 24%,#06233710 80%,#0925375c),
+  radial-gradient(ellipse at 48% 36%,#acdff627,#0e47681a 38%,#08274075 72%,#081b2ac7)}
+#journal.observing .studio-host:focus-within{outline:0}
+#journal.observing #close-journal{background:#0927399c;border-color:#dee7da88}
+#journal.observing .portrait-name{position:absolute;z-index:2;top:8%;left:6.3%;writing-mode:vertical-rl;
+  display:flex;flex-direction:column;pointer-events:none;color:#e6f6ef;text-shadow:0 2px 13px #0b1c2c,0 0 5px #14354888}
+#journal.observing .portrait-name span{font-size:clamp(13px,1.08vw,19px);letter-spacing:.29em;line-height:1.7}
+#journal.observing .portrait-name span:before{content:'';display:inline-block;vertical-align:middle;
+  width:1px;height:33px;margin-bottom:13px;background:#dacb9f}
+#journal.observing .portrait-name strong{font-family:Brush,var(--serif);font-size:clamp(29px,3.2vw,59px);
+  letter-spacing:.22em;line-height:1.45;color:#ffecc6;margin-top:26px;max-height:61dvh}
+#journal.observing .pose-tools{margin:12px 0 20px;display:flex;flex-flow:row nowrap;gap:12px;position:static;z-index:2}
+#journal.observing .pose-tools button{min-width:5.6em;letter-spacing:.18em;min-height:36px;background-color:#0c35425c}
+#journal.observing .pose-tools button.chosen{background-color:#9adad52d;border-color:#e5d8ad}
+#journal.observing .stage-hint{position:static;writing-mode:horizontal-tb;margin:6px 0 0;display:block;color:#dbefef;z-index:1}
+@media(max-width:760px){
+  #journal.immortal .dressing>.inspect{top:10px;left:10px;width:30px;height:30px}
+  #journal.immortal.observing .dressing>.inspect{display:none}
+  #journal.observing .portrait-name{left:5%;top:4%}
+  #journal.observing .portrait-name strong{font-size:clamp(22px,5vw,30px);letter-spacing:.17em;margin-top:8px}
+  #journal.observing .portrait-name span{display:none}
+  #journal.observing .pose-tools{gap:7px;margin:12px 0 16px}
+  #journal.observing .pose-tools button{min-width:0;padding:0 clamp(8px,3vw,21px);min-height:36px}
+}
+@media(max-height:550px){
+  #journal.observing .stage-hint,#journal.observing .portrait-name span{display:none}
+  #journal.observing .portrait-name{left:5%;top:4%}
+  #journal.observing .portrait-name strong{font-size:22px}
+  #journal.observing .pose-tools{margin:5px 0 10px}
+  #journal.observing .pose-tools button{min-height:30px}
+}

@@ -1,0 +1,64 @@
+#journey-info,#free-controls,#mobile-flight,.time,#hide-ui{display:none}
+.entered .cover,.entered #hero,.clean #interface{opacity:0}
+.entered header,.entered footer,.entered #journey-info{transition:opacity .6s}
+@media(hover:hover){
+  .touring.idle header,.touring.idle footer,.touring.idle #journey-info{opacity:.07}
+  .touring.idle #interface{background:linear-gradient(0deg,#06192c22,transparent 10%)}
+}
+.entered #hero{transform:translate(-18px,-48%);visibility:hidden;transition:opacity .3s,transform .4s,visibility 0s .42s}
+.entered #interface{background:linear-gradient(0deg,#041428cb,transparent 18%),linear-gradient(180deg,#03152c87,transparent 17%)}
+.entered #hide-ui,.entered .time,.flying #free-controls,.entered:not(.flying) #journey-info{display:flex}
+.entered .time{padding:3px;border:1px solid var(--line);border-radius:36px;background:#061d37a6}
+.time button{border-radius:26px;padding:8px 14px;font-size:15px}
+.time .selected{background:var(--gold);color:#192536;text-shadow:none!important}
+#journey-info,#free-controls{position:absolute;left:var(--edge);bottom:18%;flex-direction:column;align-items:flex-start;gap:10px;max-width:min(370px,34vw);isolation:isolate}
+#journey-info:before,#free-controls:before{content:"";position:absolute;inset:-40% -27% -42% -55%;background:radial-gradient(ellipse at 38% 52%,#011427e3 6%,#02172f9c 40%,transparent 71%);z-index:-1}
+#journey-kicker{letter-spacing:.18em;color:var(--gold);font-size:15px}
+h2{font-size:clamp(30px,2.75vw,55px);letter-spacing:.13em}
+#journey-description,#control-hint{line-height:1.65;font-size:16px;letter-spacing:.04em}
+.actions{gap:19px;font-size:15px;white-space:nowrap;margin-top:5px}
+.actions button{height:39px}.actions button:first-child{color:#e4fff9;border:1px solid #c5f6e7aa;padding:0 17px;background:#051c31aa}
+.touring #nearby-fly,.touring #journey-description{display:none}
+#flight-progress{height:2px;width:100%;background:#f4ca8d4d;margin-top:6px}#flight-progress-fill{display:block;background:#e4ffe8;height:100%;box-shadow:0 0 7px #92e3f9;width:0}
+#restore-ui{position:fixed;right:var(--edge);top:4vh;opacity:.4}#restore-ui:hover{opacity:1}
+#shade{background:#00112861;pointer-events:none;opacity:0;transition:opacity .35s}
+body:has(#catalogue.open) #shade{opacity:1;pointer-events:auto}
+#catalogue,dialog,#fallback{color:var(--paper);background:linear-gradient(150deg,#193a51ec,#0a1e33f7 72%);border:1px solid var(--line);backdrop-filter:blur(24px);box-shadow:0 18px 100px #030f2080}
+#catalogue{position:fixed;right:0;top:0;height:100%;width:min(450px,100vw);padding:0 30px;transform:translateX(100%);visibility:hidden;transition:transform .38s,visibility 0s .38s;display:flex;flex-direction:column}
+#catalogue.open{visibility:visible;transform:none;transition:transform .38s}.drawer-top{display:flex;align-items:center;justify-content:space-between;padding:35px 0 25px;border-bottom:1px solid var(--line)}
+.drawer-top h2,dialog h2{font-size:30px}#landmark-list{overflow:auto;scrollbar-width:thin;scrollbar-color:#e7c58470 transparent}
+.landmark-item{display:flex;text-align:left;width:100%;padding:20px 14px 20px 0;justify-content:flex-start;border-bottom:1px solid #e0c79730;gap:20px;line-height:1.65}
+.landmark-item small{writing-mode:vertical-rl;letter-spacing:.18em;border:1px solid #eaca9873;padding:5px 1px;color:var(--gold);flex-shrink:0}
+.landmark-item strong{font-size:20px;font-weight:400;letter-spacing:.16em}
+.landmark-item p{font-family:var(--serif);letter-spacing:.04em;line-height:1.55;font-size:15px;color:#e2e2db;padding-top:4px}
+dialog,#fallback{padding:40px;width:min(490px,92vw);max-height:90%;overflow:auto}
+dialog::backdrop{background:#000f22a3}#close-help{position:absolute;top:30px;right:30px}
+dialog p,#fallback p{margin:19px 0;line-height:1.8;letter-spacing:.045em;color:#e3e5e0}
+dialog b{margin-right:14px;color:var(--gold);font-weight:400;letter-spacing:.17em}#help-done{display:flex;margin:20px auto 0;width:145px;height:45px;font-size:16px}
+#fallback{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4}
+#toast{position:fixed;top:max(76px,9.5vh);bottom:auto;left:50%;transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;background:#061c33cb;color:var(--paper);padding:12px 19px;line-height:1.5;white-space:nowrap;font-size:15px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(pointer:coarse){
+ .flying #mobile-flight{position:absolute;bottom:19vh;right:var(--edge);display:grid;gap:5px;grid-template-columns:repeat(3,51px)}
+ #mobile-flight button{height:44px;font-size:15px;touch-action:none;background:#091e37ad;border:1px solid var(--line);border-radius:6px}
+ #mobile-flight button:active{background:#c99f58}
+}
+@media(max-width:920px){#journey-info,#free-controls{max-width:42vw}.actions{gap:11px;font-size:14px}.actions button:first-child{padding:0 11px}}
+@media(max-aspect-ratio:9/10),(max-width:720px) and (min-height:530px){
+ .entered #home{font-size:0}.entered #home svg{width:32px;height:32px}.entered .tools{gap:6px}
+ .entered .tools>button{width:33px;height:33px}.time button{font-size:14px;padding:6px 9px}
+ #journey-info,#free-controls{bottom:24vh;max-width:82vw;gap:4px}#journey-description,#control-hint{font-size:14px}
+ #journey-info:before,#free-controls:before{inset:-40% -26% -42% -45%}
+ .entered #interface{background:linear-gradient(0deg,#041428e8,transparent 30%),linear-gradient(180deg,#03152c9e,transparent 18%)}
+ #toast{bottom:auto;top:14%;font-size:14px}
+ .flying #mobile-flight{bottom:24vh;grid-template-columns:repeat(3,46px)}
+ .flying .actions{flex-direction:column;gap:3px}
+ .flying #free-controls{bottom:24.3vh;gap:0}
+ .flying #control-hint{display:none}
+ dialog{padding:26px}#close-help{top:20px;right:20px}
+}
+@media(max-height:560px){
+ #journey-info,#free-controls{gap:2px;bottom:20%;max-width:50vw}#journey-description,#control-hint{display:none}#journey-kicker{font-size:13px}h2{font-size:23px}.actions button{height:32px}
+ .flying #mobile-flight{bottom:20vh}.time button{font-size:13px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

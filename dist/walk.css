@@ -1,0 +1,124 @@
+/* 云履 · keep the horizon open, leaving the centre to the walker. */
+#hero #set-foot,.entered #wander,.entered.walking #encounters,.entered.walking #journey-info,#walk-touch{display:none}
+#walking{--floor:max(16.8vh,116px);--warm:#ffdfaa;--pearl:#e4ffff;color:#f8fffd;text-shadow:0 1px 4px #021225,0 0 10px #011928}
+#walker-info,#walk-actions,#concentrate,#attune,#ascension{position:absolute;isolation:isolate}
+#walker-info{left:var(--edge);bottom:var(--floor);letter-spacing:.08em}
+#walker-info:before,#walk-actions:before,#concentrate:before,#attune:before,#ascension:before{content:"";position:absolute;inset:-68% -36% -78% -56%;background:radial-gradient(ellipse at 50% 50%,#041931d4 5%,#051e38a3 36%,transparent 71%);z-index:-1;pointer-events:none}
+#open-scroll{text-align:left;gap:13px;align-items:center;justify-content:flex-start;letter-spacing:.075em;text-shadow:inherit}
+#open-scroll>svg{width:clamp(49px,4.3vw,78px);height:auto;stroke-width:1.25;color:var(--warm);filter:drop-shadow(0 1px 3px #021b3c99)}
+#qi-arc{stroke:#a2fff3;stroke-width:2.6;stroke-dashoffset:100;transition:stroke-dashoffset .15s linear}
+.charged #qi-arc{stroke:#ffd793}
+#realm-name{font-size:clamp(22px,1.6vw,32px);letter-spacing:.16em;color:#fff1ca}
+#walk-place{margin-left:1em;color:#f3fffc;font-size:clamp(15px,1.04vw,20px)}
+#book-mark{width:1.1em;height:1.1em;vertical-align:-.13em;margin-left:.65em;stroke-width:1.35;color:var(--warm)}
+#qi-count{display:block;font-size:clamp(14px,1vw,19px);margin-top:5px;letter-spacing:.09em;color:#cbf6f2}
+#walk-hint{font-size:clamp(14px,1vw,18px);margin:12px 0 0;letter-spacing:.05em}
+#walk-actions{right:var(--edge);top:47%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px}
+#walk-actions:before{inset:-60% -100%}
+#walk-actions button{font-size:clamp(17px,1.26vw,26px);height:3em;gap:.6em;letter-spacing:.15em}
+#walk-actions svg{height:1.67em;width:1.67em;color:var(--warm);filter:drop-shadow(0 1px 5px #022342)}
+#walk-actions kbd{font:14px Georgia;letter-spacing:.03em;color:var(--pearl);border:1px solid #dbf4ed80;border-radius:5px;padding:3px 5px;min-width:23px}
+#walk-actions [aria-pressed=true]{color:var(--warm)}
+#concentrate{bottom:var(--floor);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;white-space:nowrap}
+#concentrate:before{inset:-34% -107% -64%}
+#breath-verse{color:#e7fff9;letter-spacing:.22em;font-size:16px}
+#gather,#advance{transition:box-shadow .15s,transform .1s;font-size:17px;letter-spacing:.2em;background:linear-gradient(140deg,#0a364bd6,#0b2139c7);border:1px solid #cfe8d9aa;border-radius:30px;padding:0 21px;height:45px;color:#fff8de;text-shadow:0 1px 5px #003446}
+#gather svg{color:#eefffd;transform:scale(calc(.82 + .27 * var(--breath,0)))}
+#gather.gather-now,#advance{color:#173239;background:linear-gradient(135deg,#ffe8b8,#ffffec 47%,#b5e9df);text-shadow:none!important;border-color:#fff8d4;box-shadow:0 0 16px #ffc77377}
+#gather.gather-now svg{color:#284344}
+#advance small{font-size:15px;border-left:1px solid #355a597d;padding-left:.65em}
+#attune,#ascension{top:17%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;color:#fff5ce}
+#attune{opacity:0;transition:opacity .28s;letter-spacing:.13em;font-size:clamp(16px,1.16vw,23px)}
+#attune:before{inset:-135% -46%}
+#attune.present{opacity:1}
+#ascension{display:flex;flex-direction:column;align-items:center;gap:7px;animation:rise-ink 2.64s ease-out both}
+#ascension:before{inset:-49% -95%;opacity:.85}
+#ascension span{font-size:15px;letter-spacing:.48em;padding-left:.48em;color:#ffdfa4}
+#ascension strong{font-weight:400;font-size:clamp(34px,3.75vw,68px);letter-spacing:.32em;padding-left:.32em;text-shadow:0 0 24px #53e1eaab,0 1px 7px #071b2e}
+#ascension small{font-size:16px;letter-spacing:.17em;color:var(--pearl)}
+@keyframes rise-ink{0%{opacity:0;transform:translate(-50%,14px)}19%,74%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#journal{padding:30px 34px;width:min(520px,92vw);background:linear-gradient(144deg,#184156fa,#051a32fa);border:1px solid #f9dda291;border-radius:14px}
+#journal h2{font-weight:400;color:#fff1cc;font-size:27px;letter-spacing:.18em}
+#journal h3{margin:20px 0 14px;font-size:18px;color:#ffe6b8;letter-spacing:.15em;font-weight:400}
+#journal p{line-height:1.8;margin:14px 0;font-size:16px}
+#journal #practice-now{color:#cbfaf5}
+#journal small{line-height:1.6;font-size:14px;color:#b4cdd7}
+#close-journal{position:absolute;right:19px;top:20px;width:40px;height:40px;font-size:19px}
+#seals,#realms{display:flex;align-items:center;justify-content:space-between}
+#realms{margin:0;padding:14px 0 16px;list-style:none;font-size:15px;color:#aabfc9;border-block:1px solid #d1f0df3d}
+#realms .now{color:#ffdea1;text-shadow:0 0 8px #ffe59969}
+#realms .past{color:#d8fff4}
+#seals{justify-content:flex-start;gap:14px}
+#seals span{border:1px solid #c8e4e552;outline:1px solid #c8e4e543;outline-offset:-4px;border-radius:5px;padding:6px 10px;letter-spacing:.1em;font-size:15px;color:#b9d7dc}
+#seals .stamped{color:#ffecd2;background:#9d3728;border-color:#ffcc96;outline-color:#f1b485b3}
+@media(pointer:coarse){
+  #walk-touch{display:block}
+  #walk-actions kbd,#walk-hint{display:none}
+  #walk-touch button{position:absolute;bottom:var(--floor);border-radius:50%;background:#06213985;border:1px solid #fcf5c791;touch-action:none;-webkit-touch-callout:none;user-select:none}
+  #walk-touch button:active{transform:none;background:#16455ab3}
+  #pace{width:98px;height:98px;left:var(--edge)}
+  #pace:before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px dotted #fff9}
+  #pace i{width:39%;height:39%;border-radius:50%;background:radial-gradient(#e8ffffce,#9fcbd081);border:1px solid #dbfffbd4;box-shadow:0 0 12px #c2fffea3}
+  #sprint{width:62px;height:62px;color:#ffebc3;right:var(--edge)}
+  #walker-info{bottom:calc(var(--floor) + 115px)}
+  .seated #walk-touch{display:none}
+  .seated #walker-info{bottom:var(--floor)}
+}
+@media(max-width:920px) and (min-aspect-ratio:10/9){
+  #walk-hint{font-size:13px}
+  #sword-actions{gap:4px}
+}
+@media(max-width:720px) and (min-height:530px),(max-aspect-ratio:9/10){
+  #walking{--floor:max(21vh,152px)}
+  #walker-info{left:var(--edge)}
+  #walk-actions{top:max(calc(env(safe-area-inset-top) + 58px),calc(3vh + 48px));transform:none;flex-direction:row;gap:17px}
+  #walk-actions button{font-size:16px;gap:5px}
+  #walk-actions kbd,#walk-hint{display:none}
+  #walk-actions:before{inset:-68% -62%}
+  #open-scroll{gap:8px}
+  #open-scroll>svg{width:42px}
+  #realm-name{font-size:19px}
+  #qi-count{font-size:14px}
+  #walk-place{font-size:14px;margin-left:.55em}
+  #attune,#ascension{top:max(19%,126px)}
+  #concentrate{right:var(--edge);left:auto;transform:none}
+  #gather,#advance{font-size:15px;letter-spacing:.12em;padding:0 14px}
+  #breath-verse{font-size:14px}
+  #hero #encounters{gap:0}
+  #hero #encounters button,.entered #encounters button,#sword-actions button{gap:.24em;letter-spacing:.045em;font-size:clamp(13px,3.27vw,19px)}
+  .entered #encounters svg,#sword-actions svg{width:1.33em}
+  .entered #encounters{left:3vw;right:3vw}
+  #journal{padding:27px 20px}
+  #seals{gap:6px;justify-content:space-between}
+  #seals span{padding:6px 7px}
+}
+@media(max-width:365px){
+  #book-mark{margin-left:.3em}
+  .entered #encounters svg,#sword-actions svg{display:none}
+  #hero #encounters svg{width:1.28em}
+  #seals span{font-size:14px;padding:5px}
+  #realms{font-size:14px}
+  #walker-info #walk-place{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #walking{--floor:max(18vh,67px)}
+  #walker-info{bottom:var(--floor)}
+  #walk-hint,#walk-actions kbd{display:none}
+  #walk-actions{top:19%;transform:none;gap:0}
+  #walk-actions button{font-size:15px}
+  #open-scroll>svg{width:39px}
+  #realm-name{font-size:17px}
+  #qi-count{font-size:13px;margin-top:2px}
+  #ascension{top:19%}
+  #ascension small{display:none}
+  #sword-actions,.entered #encounters{gap:1.15vw}
+  #sword-actions button,.entered #encounters button{font-size:13px}
+}
+@media(max-height:560px) and (orientation:landscape) and (pointer:coarse){
+  #pace{width:80px;height:80px}
+  #sprint{width:51px;height:51px}
+  .walking:not(.seated) #walker-info{bottom:auto;top:20%}
+}
+@media(prefers-reduced-motion:reduce){
+  #walking *,#walking *:before{animation:none!important;transition:none!important}
+}

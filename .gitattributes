@@ -1,0 +1,21 @@
+# Keep the checkout and the downloadable archive byte-compatible with the offline bundle.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.blend binary
+
+# These generated inputs already contain CRLF. Preserve them on every platform.
+dist/ambient-data.js -text !eol
+dist/head-data.js -text !eol
+dist/yubi.js -text !eol
+sculpture/openwork.js -text !eol
+
+# Prefer the source files over the generated bundle and baked data in reviews.
+白玉京.html -text !eol -diff linguist-generated=true
+dist/ambient-data.js linguist-generated=true
+dist/head-data.js linguist-generated=true
+dist/vendor/** linguist-vendored=true
